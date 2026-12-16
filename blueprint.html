@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yolanda Linton Business Alignment Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ff8fc7; --pink-deep:#e95fa6; --teal:#5ad7d0; --teal-deep:#2bb3ab;
+  --violet:#9b6dff; --magenta:#ff6fb0;
+  --ink:#140f29; --ink-2:#1c1640; --panel:#211a47; --panel-2:#1a1438;
+  --text:#fbf7ff; --text-soft:#e4dcf5; --muted:#b3a4d2;
+  --gold:#ffd89b; --cream:#fdf7ef;
+  --line:rgba(255,180,225,0.16);
+  --line-2:rgba(120,200,220,0.18);
+  --grad:linear-gradient(120deg,#ff8fc7 0%,#9b6dff 50%,#5ad7d0 100%);
+  --grad-text:linear-gradient(110deg,#ffa6d4,#b98cff 55%,#6fe0d8);
+  --biz-grad:linear-gradient(120deg,rgba(255,143,199,.16),rgba(155,109,255,.12));
+  --biz-line:rgba(255,143,199,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{font-family:'Outfit',sans-serif;background:var(--ink);color:var(--text);line-height:1.72;overflow-x:hidden;overscroll-behavior-y:none}
+
+/* cosmic bg */
+.cosmos{position:fixed;inset:0;z-index:-3;background:
+  radial-gradient(ellipse 70% 50% at 12% 8%,rgba(255,143,199,.26),transparent 60%),
+  radial-gradient(ellipse 60% 50% at 88% 14%,rgba(90,215,208,.22),transparent 60%),
+  radial-gradient(ellipse 80% 60% at 50% 100%,rgba(155,109,255,.26),transparent 65%),
+  linear-gradient(180deg,#120c25 0%,#160f2e 45%,#0f0a20 100%);}
+.grid-overlay{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:54px 54px;}
+
+/* ===== LAYOUT: sidebar + content ===== */
+.shell{display:flex;min-height:100vh;max-width:1500px;margin:0 auto}
+.sidebar{width:300px;flex:0 0 300px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  padding:30px 20px;border-right:1px solid var(--line);background:rgba(16,11,33,.6);backdrop-filter:blur(14px);scrollbar-width:thin}
+.sidebar::-webkit-scrollbar{width:6px}.sidebar::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:8px;cursor:pointer;transition:opacity .2s}
+.brand:hover{opacity:.82}
+.brand .logo{width:42px;height:42px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 8px 24px -8px rgba(255,143,199,.6)}
+.brand .bt{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--text)}
+.brand .bt span{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-style:italic}
+.side-name{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:400;margin:18px 0 4px;line-height:1.1}
+.side-sub{font-size:.78rem;color:var(--muted);margin-bottom:20px}
+.side-stats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.side-stats .chip{font-size:.64rem;letter-spacing:.04em;padding:5px 9px;border-radius:999px;background:rgba(255,143,199,.1);border:1px solid var(--line);color:var(--text-soft)}
+.navlist{list-style:none;display:flex;flex-direction:column;gap:3px}
+.navlist button{width:100%;text-align:left;background:transparent;border:none;color:var(--text-soft);font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:500;
+  padding:11px 14px;border-radius:12px;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:11px}
+.navlist button .nx{font-size:.66rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:18px}
+.navlist button:hover{background:rgba(255,143,199,.08);color:#fff}
+.navlist button.active{background:var(--grad);color:#1a1330;font-weight:600;box-shadow:0 8px 22px -10px rgba(255,143,199,.7)}
+.navlist button.active .nx{color:rgba(26,19,48,.7)}
+.side-cta{margin-top:24px;display:block;text-align:center;font-weight:600;font-size:.85rem;color:#1a1330;background:var(--grad);padding:12px;border-radius:12px;text-decoration:none;transition:transform .25s}
+.side-cta:hover{transform:translateY(-2px)}
+
+.content{flex:1;min-width:0;padding:0 0 80px}
+@media(min-width:981px){
+  /* desktop: each panel scrolls inside a fixed-height content column so one tall
+     panel can't keep growing the whole document (prevents the artifact frame from
+     repeatedly re-measuring/reloading on long tabs like Practices) */
+  .content{height:100vh;overflow-y:auto;padding-bottom:0;scroll-behavior:auto;overscroll-behavior:contain}
+}
+
+/* ===== SLIM STICKY IDENTITY BAR ===== */
+.idbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:14px 56px;border-bottom:1px solid var(--line);
+  background:rgba(18,12,37,.82);backdrop-filter:blur(16px)}
+.idbar .who{font-family:'Fraunces',serif;font-size:1.05rem;color:#fff;font-weight:400}
+.idbar .who b{font-style:italic;font-weight:500;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.idbar .pills{display:flex;flex-wrap:wrap;gap:7px;margin-left:auto}
+.idbar .pill{font-size:.66rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;background:rgba(255,143,199,.1);border:1px solid var(--line);color:var(--text-soft);white-space:nowrap}
+
+/* mobile top tabs (hidden on desktop) */
+.mobilebar{display:none}
+
+/* ===== PANELS ===== */
+.panels{padding:0}
+.panel{display:none;padding:46px 56px 30px}
+.panel.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.eyebrow2{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--pink);font-weight:700;margin-bottom:14px}
+.panel h2.title{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.04;letter-spacing:-.01em;margin-bottom:8px}
+.panel h2.title em{font-style:italic;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.panel .intro{font-size:1.12rem;line-height:1.75;color:var(--text);opacity:.92;max-width:1010px;margin:14px 0 8px}
+
+/* banner pull-quote */
+.banner{margin:30px 0;padding:22px 26px;border-left:3px solid;border-image:var(--grad) 1;
+  background:linear-gradient(120deg,rgba(255,143,199,.1),rgba(90,215,208,.06));border-radius:0 16px 16px 0}
+.banner p{font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;line-height:1.4;color:#fff;margin:0}
+
+h3.sec{font-family:'Fraunces',serif;font-weight:400;font-size:1.7rem;margin:40px 0 8px;color:#fff}
+h4.sub{font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:30px 0 12px}
+p.body{color:var(--text-soft);margin-bottom:16px;font-size:1.08rem;line-height:1.8;max-width:1010px}
+p.body b{color:#fff;font-weight:600}
+em.i{font-style:italic;color:#fff}
+
+/* two-column card row */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+.bigcard{background:rgba(33,26,71,.5);border:1px solid var(--line);border-radius:20px;padding:30px;backdrop-filter:blur(8px)}
+.bigcard h3{font-family:'Fraunces',serif;font-weight:400;font-size:1.5rem;color:#fff;margin-bottom:14px}
+.bigcard p{color:var(--text-soft);font-size:1rem;margin-bottom:13px}
+
+/* BUSINESS callout box */
+.bizbox{margin:26px 0;padding:26px 30px;border-radius:18px;border:1px solid var(--biz-line);
+  background:radial-gradient(ellipse at top left,rgba(255,143,199,.14),rgba(155,109,255,.05) 60%),rgba(33,20,55,.55)}
+.bizbox .tag{font-size:.92rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--pink);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.bizbox p{color:var(--text-soft);font-size:1.06rem;line-height:1.75;margin-bottom:12px}
+.bizbox p:last-child{margin-bottom:0}
+.bizbox p b{color:#fff}
+
+/* IN PRACTICE list */
+.practice{margin:24px 0;padding:26px 30px;border-radius:18px;border:1px solid var(--line);background:rgba(28,22,64,.4)}
+.practice .tag{font-size:.92rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.practice ul{list-style:none}
+.practice li{position:relative;padding:16px 0 16px 30px;border-bottom:1px solid rgba(255,255,255,.06);color:var(--text-soft);font-size:1.05rem;line-height:1.7}
+.practice li:last-child{border-bottom:none}
+.practice li::before{content:"→";position:absolute;left:0;top:16px;color:var(--pink);font-weight:700}
+.practice li b{color:#fff;font-weight:600;display:block;margin-bottom:4px;font-size:1.08rem}
+.practice li b+br{display:none}
+.practice.stop li::before{content:"⛔";font-size:.95rem}
+.practice.start li::before{content:"✨";font-size:.95rem}
+
+/* spark bullets */
+ul.spark{list-style:none;margin:6px 0 18px;max-width:1010px}
+ul.spark li{position:relative;padding-left:28px;margin-bottom:12px;color:var(--text-soft);font-size:1.05rem;line-height:1.7}
+ul.spark li::before{content:"✦";position:absolute;left:0;top:1px;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:.85rem}
+ul.spark li b{color:#fff;font-weight:600}
+ol.steps{list-style:none;counter-reset:s;margin:6px 0 18px;max-width:1010px}
+ol.steps li{position:relative;padding-left:44px;margin-bottom:13px;color:var(--text-soft);font-size:1.02rem}
+ol.steps li b{color:#fff}
+ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:rgba(255,143,199,.12);border:1px solid var(--line);color:var(--pink);font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+
+/* sub-tabs */
+.subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 26px;padding:7px;border-radius:16px;background:rgba(28,22,64,.5);border:1px solid var(--line);width:fit-content;max-width:100%}
+.subtab{font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:500;color:var(--text-soft);background:transparent;border:none;padding:9px 18px;border-radius:11px;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:7px}
+.subtab:hover{color:#fff}
+.subtab.active{background:var(--grad);color:#1a1330;font-weight:600}
+.subpanel{display:none}
+.subpanel.active{display:block;animation:fade .35s ease}
+
+/* expandable */
+.exp{border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden;background:rgba(33,26,71,.4)}
+.exp summary{cursor:pointer;padding:18px 22px;font-weight:600;color:#fff;list-style:none;display:flex;align-items:center;gap:14px;transition:background .25s;font-size:1.05rem}
+.exp summary::-webkit-details-marker{display:none}
+.exp summary:hover{background:rgba(255,143,199,.07)}
+.exp summary .pl{margin-left:auto;flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:rgba(255,143,199,.12);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--pink);font-size:1.2rem;transition:transform .3s}
+.exp[open] summary .pl{transform:rotate(45deg)}
+.exp summary .meta{font-size:.72rem;color:var(--muted);font-weight:400;margin-left:8px}
+.exp .inner{padding:2px 22px 22px;color:var(--text-soft)}
+.exp .inner h5{color:var(--teal);font-size:.92rem;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px}
+.exp .inner p{margin-bottom:12px;font-size:1.04rem;line-height:1.75}
+.exp .inner p b{color:#fff}
+.exp .inner ul{list-style:none;margin:6px 0 10px}
+.exp .inner ul li{position:relative;padding-left:22px;margin-bottom:9px;font-size:1rem}
+.exp .inner ul li::before{content:"✦";position:absolute;left:0;color:var(--pink);font-size:.8rem}
+
+/* mantra / quote boxes */
+.mantra{text-align:center;background:var(--biz-grad);border:1px solid var(--biz-line);border-radius:18px;padding:26px;margin:24px 0}
+.mantra .tag{font-size:.88rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+.mantra .txt{font-family:'Fraunces',serif;font-style:italic;font-size:1.2rem;color:#fff}
+.feel{background:linear-gradient(120deg,rgba(155,109,255,.14),rgba(90,215,208,.1));border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin:18px 0;font-family:'Fraunces',serif;font-style:italic;font-size:1.1rem;line-height:1.5;color:#f0e8ff}
+
+/* chips / tags */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 6px}
+.chips .c{font-size:.85rem;padding:7px 15px;border-radius:999px;background:rgba(255,143,199,.08);border:1px solid var(--biz-line);color:var(--text-soft)}
+
+/* cardgrid */
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin:22px 0}
+.minicard{background:rgba(33,26,71,.5);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .3s,border-color .3s}
+.minicard:hover{transform:translateY(-5px);border-color:var(--pink)}
+.minicard .ix{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.minicard .nm{font-family:'Fraunces',serif;font-size:1.3rem;color:#fff;margin:6px 0 6px}
+.minicard .ds{font-size:.92rem;color:var(--text-soft)}
+
+/* before/after + swap */
+.ba,.swap{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin:22px 0;max-width:900px}
+.ba .h,.swap .h{padding:13px 18px;font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+.ba .h.b{background:rgba(155,109,255,.16);color:var(--violet)}
+.ba .h.a{background:linear-gradient(120deg,rgba(255,143,199,.2),rgba(90,215,208,.16));color:var(--pink)}
+.swap .h.i{background:rgba(155,109,255,.16);color:var(--violet)}
+.swap .h.s{background:linear-gradient(120deg,rgba(255,216,155,.18),rgba(255,143,199,.16));color:var(--gold)}
+.ba .c,.swap .c{padding:13px 18px;font-size:.95rem;color:var(--text-soft);border-top:1px solid var(--line)}
+.ba .c.left,.swap .c.left{border-right:1px solid var(--line)}
+.swap .c.say{font-style:italic;color:#f2ebff}
+
+/* funnel */
+.funnel{display:flex;flex-direction:column;gap:10px;margin:22px 0;max-width:880px}
+.fstep{background:rgba(33,26,71,.5);border:1px solid var(--line);border-left:3px solid;border-image:var(--grad) 1;border-radius:0 14px 14px 0;padding:16px 20px}
+.fstep .l{font-weight:700;color:#fff;font-size:.98rem;margin-bottom:3px}
+.fstep .d{font-style:italic;color:var(--text-soft);font-size:.92rem}
+
+/* revenue */
+.rev{background:rgba(33,26,71,.5);border:1px solid var(--biz-line);border-radius:16px;padding:22px 26px;margin:16px 0;max-width:760px}
+.rev .rt{font-family:'Fraunces',serif;font-size:1.2rem;color:#fff;margin-bottom:12px}
+.rev .line{color:var(--text-soft);margin-bottom:7px;font-size:.98rem;display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed rgba(255,255,255,.08);padding-bottom:7px}
+.rev .line span:last-child{color:#fff;white-space:nowrap}
+.rev .total{color:#fff;font-weight:700;margin-top:10px;font-size:1.1rem;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* formula */
+.formula{margin:18px 0;max-width:880px}
+.formula .step{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.06)}
+.formula .step:last-child{border-bottom:none}
+.formula .lab{display:inline-block;font-weight:700;letter-spacing:.1em;color:var(--violet);font-size:.78rem;margin-bottom:6px}
+.formula .ex{font-style:italic;color:var(--gold)}
+
+/* prompt */
+.prompt{background:rgba(28,22,64,.5);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;max-width:880px}
+.prompt .pt{display:flex;align-items:center;gap:8px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:12px}
+.prompt .ptext{font-style:italic;color:#f0e8ff;background:rgba(155,109,255,.08);border-radius:12px;padding:16px 18px;margin-bottom:14px;font-size:1rem;line-height:1.55}
+.prompt button{font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:600;color:#1a1330;background:var(--grad);border:none;padding:9px 20px;border-radius:999px;cursor:pointer;transition:transform .25s}
+.prompt button:hover{transform:translateY(-2px)}
+.prompt button.copied{background:var(--teal)}
+
+/* whole chart numbered */
+.bignum{display:flex;gap:22px;margin:28px 0;align-items:flex-start}
+.bignum .n{font-family:'Fraunces',serif;font-size:2.4rem;line-height:1;color:transparent;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;flex:0 0 auto;opacity:.8}
+.bignum .bd h3{font-family:'Fraunces',serif;font-weight:400;font-size:1.4rem;color:#fff;margin-bottom:8px}
+.bignum .bd p{color:var(--text-soft);font-size:1rem}
+
+/* CTA + footer */
+.cta{text-align:center;margin:50px 0 10px;padding:50px 30px;background:var(--biz-grad);border:1px solid var(--biz-line);border-radius:24px}
+.cta h3{font-family:'Fraunces',serif;font-weight:300;font-size:2.3rem;margin-bottom:12px}
+.cta p{color:var(--text-soft);max-width:560px;margin:0 auto 26px}
+.cta a{display:inline-block;font-weight:600;color:#1a1330;background:var(--grad);padding:15px 36px;border-radius:999px;text-decoration:none;transition:transform .3s}
+.cta a:hover{transform:translateY(-3px)}
+footer{text-align:center;padding:36px 24px 10px;color:var(--muted);font-size:.84rem}
+footer .sig{font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+
+/* bodygraph block */
+.bg-wrap{display:flex;flex-wrap:wrap;gap:30px;align-items:center;margin:26px 0;
+  background:rgba(28,22,64,.4);border:1px solid var(--line);border-radius:20px;padding:26px 30px}
+.bg-svg{flex:0 0 auto}
+.bg-legend{font-size:.92rem;color:var(--text-soft);max-width:340px;flex:1 1 240px}
+.bg-legend h4{font-family:'Fraunces',serif;font-weight:400;font-size:1.25rem;color:#fff;margin-bottom:12px}
+.bg-legend .row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.bg-legend .sw{width:16px;height:16px;border-radius:5px;flex:0 0 auto;margin-top:3px}
+.bg-legend .sw.def{background:var(--grad)}
+.bg-legend .sw.undef{background:transparent;border:1.5px solid var(--pink)}
+.bg-legend .row b{color:#fff;font-weight:600}
+.bg-legend .note{margin-top:6px;font-size:.8rem;color:var(--muted)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:980px){
+  .shell{flex-direction:column}
+  .sidebar{display:none}
+  .mobilebar{display:block;position:sticky;top:0;z-index:60;background:rgba(16,11,33,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .mobilebar .mbrand{display:flex;align-items:center;gap:10px;padding:12px 18px 6px}
+  .mobilebar .mbrand .logo{width:32px;height:32px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1rem}
+  .mobilebar .mbrand .t{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#fff}
+  .mobilebar .mwho{font-family:'Fraunces',serif;font-size:1rem;line-height:1.4;color:#fff;padding:2px 18px 10px}
+  .mobilebar .mwho b{font-style:italic;font-weight:500;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .mtabs{display:flex;gap:6px;overflow-x:auto;padding:0 14px 12px;scrollbar-width:none}
+  .mtabs::-webkit-scrollbar{display:none}
+  .mtab{flex:0 0 auto;font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:500;color:var(--text-soft);background:rgba(255,143,199,.06);border:1px solid var(--line);padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .25s}
+  .mtab.active{background:var(--grad);color:#1a1330;font-weight:600;border-color:transparent}
+  /* hide the in-content identity bar on mobile (shown in mobilebar instead) */
+  .idbar{display:none}
+  .panel{padding:30px 22px 20px}
+  .duo{grid-template-columns:1fr}
+  .ba,.swap{grid-template-columns:1fr}
+  .ba .c.left,.swap .c.left{border-right:none}
+  .bg-wrap{padding:20px}
+  /* page sub-tabs become a dropdown on mobile */
+  .subtabs{display:none}
+  .subnav-select{display:block}
+}
+@media(max-width:560px){
+  .panel h2.title{font-size:1.9rem}
+  .banner p{font-size:1.1rem}
+}
+/* sub-tab dropdown (mobile only) */
+.subnav-select{display:none;position:relative;margin:8px 0 24px;max-width:100%}
+.subnav-select select{
+  -webkit-appearance:none;appearance:none;width:100%;
+  font-family:'Outfit',sans-serif;font-size:1rem;font-weight:600;
+  color:#1a1330;background:var(--grad);border:none;
+  padding:14px 44px 14px 18px;border-radius:14px;cursor:pointer;
+  box-shadow:0 8px 22px -10px rgba(155,109,255,.6)}
+.subnav-select::after{content:"▾";position:absolute;right:18px;top:50%;transform:translateY(-50%);color:#1a1330;font-size:1.1rem;pointer-events:none;font-weight:700}
+.subnav-select select option{background:#fff;color:#1a1326}
+.toTop{position:fixed;bottom:22px;right:22px;width:46px;height:46px;border-radius:50%;background:var(--grad);border:none;color:#1a1330;font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:70;box-shadow:0 10px 26px -10px rgba(255,143,199,.7)}
+.toTop.show{opacity:1;pointer-events:auto}.toTop:hover{transform:translateY(-4px)}
+/* ===== HOME / LANDING SCREEN ===== */
+/* layout only applies when active; default .panel{display:none} still hides it otherwise */
+.panel.home.active{min-height:calc(100vh - 40px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 40px}
+.home .home-mark{width:74px;height:74px;border-radius:20px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 18px 40px -14px rgba(155,109,255,.6);margin-bottom:30px}
+.home .home-welcome{font-size:.82rem;letter-spacing:.34em;text-transform:uppercase;color:#8a3fb0;font-weight:700;margin-bottom:18px}
+.home h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.04;letter-spacing:-.015em;color:#1a1326;margin-bottom:6px;max-width:16ch}
+.home h1 em{font-style:italic;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.home .home-sub{font-family:'Fraunces',serif;font-size:clamp(1.15rem,2.6vw,1.5rem);color:#3a2d4e;margin:14px 0 6px;font-style:italic}
+.home .home-type{display:inline-flex;align-items:center;gap:9px;margin:22px 0 4px;padding:10px 20px;border-radius:999px;background:rgba(138,63,176,.08);border:1px solid rgba(138,63,176,.25);font-size:1rem;font-weight:600;color:#5a3a82}
+.home .home-line{font-size:1.1rem;line-height:1.7;color:#2a2236;max-width:540px;margin:18px auto 4px}
+.home .home-start{margin-top:36px;display:inline-flex;align-items:center;gap:10px;font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:.04em;color:#1a1330;background:var(--grad);border:none;padding:18px 44px;border-radius:999px;cursor:pointer;box-shadow:0 16px 36px -12px rgba(155,109,255,.7);transition:transform .25s,box-shadow .25s}
+.home .home-start:hover{transform:translateY(-3px);box-shadow:0 22px 44px -12px rgba(155,109,255,.8)}
+.home .home-hint{margin-top:18px;font-size:.9rem;color:#6b5a82}
+.home .home-hint b{color:#8a3fb0}
+@media(max-width:980px){
+  .panel.home.active{min-height:calc(100vh - 220px);padding:48px 26px}
+  .home .home-mark{width:60px;height:60px;font-size:1.6rem;margin-bottom:22px}
+}
+
+/* ============================================================
+   LIGHT READING THEME — main content area only
+   White → light-purple gradient panels with black text.
+   Sidebar + idbar stay dark for contrast.
+   ============================================================ */
+.content{background:linear-gradient(160deg,#ffffff 0%,#f7f3ff 38%,#efe7fb 100%)}
+.panel{color:#1a1326}
+/* headings */
+.panel .eyebrow2{color:#8a3fb0}
+.panel h2.title{color:#1a1326}
+.panel h2.title em{background:linear-gradient(110deg,#b3479a,#7a4fd0 55%,#2f8f88);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.panel .intro{color:#241b33;opacity:1}
+.panel h3.sec{color:#241032}
+.panel h4.sub{color:#1f8a82}
+/* body copy */
+.panel p.body{color:#2a2236}
+.panel p.body b{color:#000}
+.panel em.i{color:#1a1326}
+/* spark + step bullets */
+.panel ul.spark li{color:#2a2236}
+.panel ul.spark li b{color:#000}
+.panel ul.spark li::before{background:linear-gradient(110deg,#b3479a,#7a4fd0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.panel ol.steps li{color:#2a2236}
+.panel ol.steps li b{color:#000}
+.panel ol.steps li::before{background:rgba(138,63,176,.12);border-color:rgba(138,63,176,.3);color:#8a3fb0}
+/* banner pull-quote */
+.panel .banner{background:linear-gradient(120deg,rgba(179,71,154,.12),rgba(90,215,208,.1));border-radius:0 16px 16px 0}
+.panel .banner p{color:#241032}
+/* big cards */
+.panel .bigcard{background:rgba(255,255,255,.7);border-color:rgba(138,63,176,.18);box-shadow:0 8px 24px -16px rgba(80,40,120,.4)}
+.panel .bigcard h3{color:#241032}
+.panel .bigcard p{color:#2a2236}
+/* biz callout */
+.panel .bizbox{background:radial-gradient(ellipse at top left,rgba(179,71,154,.1),rgba(122,79,208,.05) 60%),rgba(255,255,255,.72);border-color:rgba(179,71,154,.32)}
+.panel .bizbox .tag{color:#b3479a}
+.panel .bizbox p{color:#2a2236}
+.panel .bizbox p b{color:#000}
+/* practice list */
+.panel .practice{background:rgba(255,255,255,.66);border-color:rgba(138,63,176,.16)}
+.panel .practice li{color:#2a2236;border-bottom-color:rgba(40,20,60,.1)}
+.panel .practice li b{color:#000}
+.panel .practice .tag{color:#9a6b00}
+.panel .practice.stop .tag{color:#b3479a}
+/* expandables */
+.panel .exp{background:rgba(255,255,255,.66);border-color:rgba(138,63,176,.18)}
+.panel .exp summary{color:#1a1326}
+.panel .exp summary:hover{background:rgba(179,71,154,.06)}
+.panel .exp summary .pl{background:rgba(138,63,176,.12);border-color:rgba(138,63,176,.3);color:#8a3fb0}
+.panel .exp summary .meta{color:#6b5a82}
+.panel .exp .inner{color:#2a2236}
+.panel .exp .inner h5{color:#1f8a82}
+.panel .exp .inner p{color:#2a2236}
+.panel .exp .inner p b{color:#000}
+.panel .exp .inner ul li{color:#2a2236}
+.panel .exp .inner ul li::before{color:#b3479a}
+/* mantra / feel boxes */
+.panel .mantra{background:linear-gradient(120deg,rgba(179,71,154,.1),rgba(122,79,208,.07));border-color:rgba(179,71,154,.3)}
+.panel .mantra .tag{color:#9a6b00}
+.panel .mantra .txt{color:#241032}
+.panel .feel{background:linear-gradient(120deg,rgba(122,79,208,.1),rgba(90,215,208,.1));border-color:rgba(138,63,176,.2);color:#241032}
+/* chips */
+.panel .chips .c{background:rgba(179,71,154,.08);border-color:rgba(179,71,154,.3);color:#2a2236}
+/* mini cards */
+.panel .minicard{background:rgba(255,255,255,.72);border-color:rgba(138,63,176,.18)}
+.panel .minicard:hover{border-color:#b3479a}
+.panel .minicard .ix{color:#1f8a82}
+.panel .minicard .nm{color:#241032}
+.panel .minicard .ds{color:#2a2236}
+/* before/after + swap tables */
+.panel .ba,.panel .swap{border-color:rgba(138,63,176,.22)}
+.panel .ba .h.b,.panel .swap .h.i{background:rgba(122,79,208,.14);color:#6a3fc0}
+.panel .ba .h.a{background:linear-gradient(120deg,rgba(179,71,154,.16),rgba(90,215,208,.14));color:#b3479a}
+.panel .swap .h.s{background:linear-gradient(120deg,rgba(255,200,90,.2),rgba(179,71,154,.14));color:#9a6b00}
+.panel .ba .c,.panel .swap .c{color:#2a2236;border-top-color:rgba(138,63,176,.16)}
+.panel .ba .c.left,.panel .swap .c.left{border-right-color:rgba(138,63,176,.16)}
+.panel .swap .c.say{color:#1a1326}
+/* revenue cards */
+.panel .rev{background:rgba(255,255,255,.7);border-color:rgba(179,71,154,.3)}
+.panel .rev .rt{color:#241032}
+.panel .rev .line{color:#2a2236;border-bottom-color:rgba(40,20,60,.12)}
+.panel .rev .line span:last-child{color:#000}
+.panel .rev .total{background:linear-gradient(110deg,#b3479a,#7a4fd0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* formula */
+.panel .formula .step{border-bottom-color:rgba(40,20,60,.1)}
+.panel .formula .lab{color:#6a3fc0}
+.panel .formula .ex{color:#9a6b00}
+/* prompt box */
+.panel .prompt{background:rgba(255,255,255,.7);border-color:rgba(138,63,176,.2)}
+.panel .prompt .pt{color:#1f8a82}
+.panel .prompt .ptext{background:rgba(122,79,208,.08);color:#241032}
+/* CTA + footer */
+.panel .cta{background:linear-gradient(120deg,rgba(179,71,154,.12),rgba(122,79,208,.08));border-color:rgba(179,71,154,.3)}
+.panel .cta h3{color:#241032}
+.panel .cta p{color:#2a2236}
+.panel footer{color:#6b5a82}
+/* sub-tabs on light bg */
+.panel .subtabs{background:rgba(255,255,255,.66);border-color:rgba(138,63,176,.2)}
+.panel .subtab{color:#4a3a5e}
+.panel .subtab:hover{color:#1a1326}
+.panel .subtab.active{color:#fff}
+/* tab instruction hint */
+.tabhint{display:flex;align-items:center;gap:9px;margin:18px 0 4px;font-size:.95rem;font-weight:600;color:#8a3fb0}
+.tabhint .ar{font-size:1.1rem;line-height:1}
+@media(max-width:980px){
+  .content{background:linear-gradient(170deg,#ffffff 0%,#f5f0ff 45%,#ece3fa 100%)}
+}
+/* ===== PRACTICE CARDS (6-card grid) ===== */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0}
+.pcard{background:rgba(255,255,255,.66);border:1px solid rgba(138,63,176,.18);border-radius:20px;padding:26px 26px 24px;box-shadow:0 8px 24px -18px rgba(80,40,120,.4);transition:transform .3s,border-color .3s}
+.pcard:hover{transform:translateY(-4px);border-color:rgba(179,71,154,.45)}
+.pcard .plabel{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#8a3fb0;margin-bottom:10px}
+.pcard .ptitle{font-family:'Fraunces',serif;font-weight:400;font-size:1.5rem;color:#1a1326;margin-bottom:14px;line-height:1.15}
+.pcard ul{list-style:none;margin:0;padding:0}
+.pcard li{position:relative;padding-left:20px;margin-bottom:13px;color:#3a3150;font-size:1rem;line-height:1.6}
+.pcard li:last-child{margin-bottom:0}
+.pcard li::before{content:"·";position:absolute;left:4px;top:-2px;color:#b3479a;font-weight:700;font-size:1.3rem}
+.pcard li b{color:#1a1326;font-weight:600}
+@media(max-width:1100px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.pgrid{grid-template-columns:1fr}}
+/* ===== EFT TAPPING SECTION ===== */
+.eft-intro{background:linear-gradient(120deg,rgba(122,79,208,.1),rgba(90,215,208,.1));border:1px solid rgba(138,63,176,.22);border-radius:18px;padding:24px 28px;margin:22px 0;max-width:1010px}
+.eft-intro p{color:#2a2236;font-size:1.04rem;line-height:1.75;margin:0 0 10px}
+.eft-intro p:last-child{margin:0}
+.eft-intro b{color:#1a1326}
+.eft-points{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;max-width:1010px}
+.eft-points .pt{font-size:.82rem;font-weight:600;color:#5a3a82;background:rgba(138,63,176,.08);border:1px solid rgba(138,63,176,.25);border-radius:999px;padding:7px 14px}
+.eft-box{border:1px solid rgba(138,63,176,.18);border-radius:16px;margin:10px 0 6px;background:rgba(255,255,255,.66);overflow:hidden;max-width:1010px}
+.eft-row{display:flex;gap:16px;padding:13px 22px;border-bottom:1px solid rgba(138,63,176,.1)}
+.eft-row:last-child{border-bottom:none}
+.eft-row .ename{flex:0 0 120px;font-family:'Fraunces',serif;font-size:1rem;font-weight:700;background:linear-gradient(110deg,#d6357f,#7a3fd0 52%,#1f9b94);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#7a3fd0;line-height:1.5}
+.eft-row .eline{flex:1;color:#2a2236;font-size:1.02rem;line-height:1.6;font-style:italic}
+.eft-setup{border:1px solid rgba(179,71,154,.3);border-radius:16px;margin:10px 0 6px;padding:18px 22px;background:linear-gradient(120deg,rgba(179,71,154,.08),rgba(122,79,208,.05));max-width:1010px}
+.eft-setup .ename{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:700;background:linear-gradient(110deg,#d6357f,#7a3fd0 52%,#1f9b94);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#7a3fd0;display:block;margin-bottom:6px}
+.eft-setup .eline{color:#2a2236;font-size:1.04rem;line-height:1.7;font-style:italic}
+.eft-round{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#1f8a82;margin:24px 0 4px}
+@media(max-width:560px){.eft-row{flex-direction:column;gap:2px}.eft-row .ename{flex:none}}
+/* ===== AI PROMPT CARDS ===== */
+.promptcard{border:1px solid rgba(138,63,176,.2);border-radius:16px;margin:14px 0;background:rgba(255,255,255,.66);overflow:hidden;max-width:1010px}
+.promptcard .pchead{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid rgba(138,63,176,.12)}
+.promptcard .pccat{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#1f8a82}
+.promptcard .pcname{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:600;background:linear-gradient(110deg,#d6357f,#7a3fd0 55%,#1f9b94);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#7a3fd0}
+.promptcard .pctext{padding:16px 20px;color:#2a2236;font-size:1.02rem;line-height:1.7;font-style:italic}
+.promptcard .pcfoot{padding:0 20px 16px}
+.promptcard .pccopy{font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:600;color:#1a1330;background:var(--grad);border:none;padding:8px 18px;border-radius:999px;cursor:pointer;transition:transform .2s}
+.promptcard .pccopy:hover{transform:translateY(-2px)}
+.promptcard .pccopy.copied{background:#2bb3ab;color:#fff}
+/* ===== SIGNATURE PROGRAM PRICING ===== */
+.priceblock{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:16px 0 4px;padding:16px 20px;border-radius:14px;background:linear-gradient(120deg,rgba(179,71,154,.1),rgba(122,79,208,.07));border:1px solid rgba(179,71,154,.28)}
+.priceblock .plab{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#9a6b00;width:100%;margin-bottom:2px}
+.priceblock .pamt{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600;background:linear-gradient(110deg,#d6357f,#7a3fd0 55%,#1f9b94);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#7a3fd0}
+.priceblock .pnote{font-size:.92rem;color:#5a4a6e}
+
+/* bodygraph on the light reading theme (the .bg-wrap defaults are dark-theme) */
+.panel .bg-wrap{background:rgba(255,255,255,.72);border-color:rgba(138,63,176,.2);box-shadow:0 8px 26px -18px rgba(80,40,120,.45)}
+.panel .bg-legend{color:#2a2236;max-width:420px}
+.panel .bg-legend h4{color:#241032;font-size:1.35rem;margin-bottom:14px}
+.panel .bg-legend .row{color:#2a2236;font-size:1rem;line-height:1.6;margin-bottom:12px}
+.panel .bg-legend .row b{color:#000;font-weight:700}
+.panel .bg-legend .sw.def{background:linear-gradient(135deg,#d6357f,#7a3fd0 55%,#1f9b94)}
+.panel .bg-legend .sw.undef{background:#fff;border:2px solid #b3479a}
+.panel .bg-legend .note{color:#5a4a6e;font-size:.9rem;margin-top:12px;font-style:italic}
+.gostar{font-size:.58rem;color:var(--gold);opacity:.9;vertical-align:1px}
+#navlist button.go .nx{color:var(--gold);opacity:.95}
+#navlist button.go{color:var(--text)}
+.mtab.go{border-color:rgba(255,216,155,.45)}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms !important;animation-duration:.01ms !important}}
+</style>
+</head>
+<body>
+<div class="cosmos"></div>
+<div class="grid-overlay"></div>
+
+
+<div class="mobilebar">
+  <div class="mbrand" id="mbrandHome" style="cursor:pointer"><div class="logo">✦</div><div class="t">Yolanda's Blueprint</div></div>
+  <div class="mwho">Yolanda, you're a <b>3/5 Generator</b>, Sacral Authority, Cross of Contagion ✦</div>
+  <div class="mtabs" id="mtabs"></div>
+</div>
+
+<div class="shell">
+  
+  <aside class="sidebar">
+    <div class="brand" id="brandHome"><div class="logo">✦</div><div class="bt">Yolanda's <span>Blueprint</span></div></div>
+    <div class="side-name">Yolanda Linton</div>
+    <div class="side-sub">Human Design Business Blueprint</div>
+    <nav><ul class="navlist" id="navlist"></ul></nav>
+    
+    <a class="side-cta" href="https://www.aurailia.com/booking-calendar/1-1-strategy-audit-call" target="_blank" rel="noopener">Book Your 1:1 Strategy Audit Call ✦</a>
+  </aside>
+
+  
+  <div class="content">
+    <div class="idbar">
+      <div class="who">Yolanda, you're a <b>3/5 Generator</b>, Sacral Authority, Cross of Contagion ✦</div>
+    </div>
+    <main class="panels" id="panels"></main>
+  </div>
+</div>
+
+<button class="toTop" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+/* ===== BODYGRAPH GENERATOR ===== */
+let __bgN=0;
+function bodygraph(highlight,w,h){
+  const uid="bg"+(++__bgN); /* unique per instance: two bodygraphs on one page must NOT share gradient ids */
+  const defined=["sacral","spleen","root"];
+  const hi=new Set(highlight||[]);
+  w=w||220;h=h||348;
+  const cx=120;
+  const C={
+    head:{type:"tri-up",x:cx,y:26,w:50,h:32},
+    ajna:{type:"tri-dn",x:cx,y:72,w:50,h:32},
+    throat:{type:"rect",x:cx,y:126,w:46,h:38},
+    g:{type:"diam",x:cx,y:196,w:54,h:54},
+    will:{type:"tri-rt",x:172,y:188,w:30,h:34},
+    sacral:{type:"rect",x:cx,y:266,w:46,h:38},
+    spleen:{type:"tri-lf",x:50,y:262,w:34,h:46},
+    solar:{type:"tri-rt2",x:190,y:262,w:34,h:46},
+    root:{type:"rect",x:cx,y:330,w:50,h:38}
+  };
+  const A={head:[cx,42],ajna:[cx,56],throat:[cx,107],g:[cx,170],will:[157,188],
+    sacral:[cx,247],spleen:[67,262],solar:[173,262],root:[cx,311]};
+  function shape(c,k){
+    const isDef=defined.includes(k),isHi=hi.has(k);
+    let fill,stroke,sw;
+    if(isDef){fill=isHi?("url(#"+uid+"Hot)"):("url(#"+uid+"Grad)");stroke="none";sw=0;}
+    else{fill="rgba(255,255,255,0.55)";stroke=isHi?"#b3479a":"rgba(138,63,176,0.55)";sw=isHi?3:2.2;}
+    const op=isHi?1:(isDef?0.9:1);
+    const x=c.x,y=c.y,ww=c.w,hh=c.h;let el="";
+    if(c.type==="tri-up")el=`<polygon points="${x},${y-hh/2} ${x+ww/2},${y+hh/2} ${x-ww/2},${y+hh/2}"`;
+    else if(c.type==="tri-dn")el=`<polygon points="${x},${y+hh/2} ${x+ww/2},${y-hh/2} ${x-ww/2},${y-hh/2}"`;
+    else if(c.type==="diam")el=`<polygon points="${x},${y-hh/2} ${x+ww/2},${y} ${x},${y+hh/2} ${x-ww/2},${y}"`;
+    else if(c.type==="tri-rt"||c.type==="tri-rt2")el=`<polygon points="${x-ww/2},${y-hh/2} ${x+ww/2},${y} ${x-ww/2},${y+hh/2}"`;
+    else if(c.type==="tri-lf")el=`<polygon points="${x+ww/2},${y-hh/2} ${x-ww/2},${y} ${x+ww/2},${y+hh/2}"`;
+    else el=`<rect x="${x-ww/2}" y="${y-hh/2}" width="${ww}" height="${hh}" rx="5"`;
+    return `${el} fill="${fill}" stroke="${stroke}" stroke-width="${sw}" opacity="${op}"/>`;
+  }
+  const lines=[["head","ajna"],["ajna","throat"],["throat","g"],["throat","will"],["throat","solar"],
+    ["g","sacral"],["g","spleen"],["will","g"],["sacral","root"],["sacral","spleen"],["sacral","solar"],["spleen","root"],["solar","root"]];
+  let chan="";lines.forEach(p=>{const a=A[p[0]],b=A[p[1]];chan+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="rgba(60,30,90,0.22)" stroke-width="1.5"/>`;});
+  let shapes="";Object.keys(C).forEach(k=>shapes+=shape(C[k],k));
+  return `<svg width="${w}" height="${h}" viewBox="0 0 240 380" xmlns="http://www.w3.org/2000/svg" aria-label="Body​graph">
+   <defs>
+     <linearGradient id="${uid}Grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fc7"/><stop offset="0.5" stop-color="#9b6dff"/><stop offset="1" stop-color="#5ad7d0"/></linearGradient>
+     <linearGradient id="${uid}Hot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd89b"/><stop offset="0.5" stop-color="#ff8fc7"/><stop offset="1" stop-color="#ff6fb0"/></linearGradient>
+   </defs>${chan}${shapes}</svg>`;
+}
+function bgBlock(highlight,legendHtml){
+  return `<div class="bg-wrap"><div class="bg-svg">${bodygraph(highlight)}</div><div class="bg-legend">${legendHtml}</div></div>`;
+}
+
+const CONTENT={};
+</script>
+
+<script>
+
+CONTENT.home=`
+<div class="home-mark">✦</div>
+<div class="home-welcome">Welcome, Yolanda</div>
+<h1>This is your <em>Business Alignment Blueprint</em></h1>
+<div class="home-type">✦ You are a 3/5 Generator</div>
+<p class="home-line">This is the map of how you're wired, and what it means for the Aligned Mama business you're building. Spoiler: the thing you've been calling your biggest problem is actually your design asking for something very specific. Let's find out what. 🌙</p>
+<button class="home-start" id="homeStartBtn">Start Here →</button>
+<div class="home-hint">Or jump to any section from the menu. Tap <b>Yolanda's Blueprint</b> anytime to come back here.</div>
+`;
+</script>
+<script>
+
+CONTENT.start=`
+<div class="eyebrow2">Start Here ✦</div>
+<h2 class="title">What Is Human Design <em>(And Why It Changes How You Do Business)</em></h2>
+<p class="intro">Yolanda, I know you know Human Design. You read charts. You teach it in the Collective. So this isn't a report that tells you what a Generator is and leaves you there. This is built for one business only: The Aligned Mama, the home for homeschool moms running on empty, with you as the guide who helps them understand their energy before it runs dry. 🌿</p>
+<div class="banner"><p>"You don't have a discipline problem. You have a Generator who keeps trying to run on fuel she wasn't built to burn."</p></div>
+<p class="body">Quick refresher for the record. Human Design is calculated from your birth date, time and place. It's not a personality quiz, and it doesn't care how you answered anything. It's a map of how your energy actually moves: where it's steady, where it's open, how you're built to decide, and how the right people are meant to find you.</p>
+<p class="body">Here's the funny part. Almost every piece of online business advice was written by, and for, people who start things on command. Post daily. Push the launch. Hustle through the dip. If you're wired differently, following that advice feels like walking uphill in flip-flops. You can do it. You'll just be tired and annoyed the whole way. 🩴</p>
+<p class="body">And that's exactly what you described in your intake. You wrote: <b>"I plan the shit out of my week, but then it comes time to create the content i can do like 2 - 3 days and then i just dont do more."</b> You read that as a willpower failure. I read it as a design signal. A Generator's energy is huge, but it only switches on when it's responding to something. A blank content calendar asks your Sacral to start from nothing, and your Sacral politely declines by day three. That's not you giving up. That's your engine telling you the plan was built for someone else.</p>
+<p class="body">And since your intake, you've gotten even clearer. On our November call you said, "I know what I need to do. I just need to get to doing it now. I just need to tick my boxes." And on December 4 you told me what really happens on the days you don't post: you sit down and don't know where to start. Yolanda, that's gold. It means this was never about effort. It's about deciding ahead, so your Sacral has something to respond to the moment you sit down. 📝</p>
+<p class="body">So this blueprint throws out the generic playbook and shows you what The Aligned Mama looks like when it's built around how you actually work. Everything here comes from your chart, your intake, your emails with me, and the offers you've already built. Read it like a mirror, not a manual.</p>
+<div class="bizbox">
+  <div class="tag">💼 What This Means For Your Business</div>
+  <p>You're a Generator, and Generators build from response. Your Sacral lights up when something real is in front of it: a reply on Threads, a question in your village, a client sitting across from you on a call. <b>Your whole business gets easier the moment you stop creating content for the void and start answering the women who are already talking.</b> That's the thesis of this entire blueprint.</p>
+</div>
+<div class="practice">
+  <div class="tag">✨ In Practice</div>
+  <ul>
+    <li>Before you plan a single post, ask your gut a yes or no question out loud. "Do I want to write about 4pm meltdowns today?" Listen for the "uh-huh" or the "unh-unh." Your Sacral is faster than your planner. 🙌</li>
+    <li>Build around the part of your work that lights you up (reading the day's energy for a tired mom), not the broad container of "content creator." Your Threads traction already proved which one works.</li>
+    <li>Come back to this blueprint when you're discouraged. You told me you sometimes feel like giving up. This document is the proof you're not broken. You were just following the wrong map.</li>
+  </ul>
+</div>
+`;
+
+
+CONTENT.welcome=`
+<div class="eyebrow2">Welcome to Your Blueprint ✦</div>
+<h2 class="title">A Letter <em>To You</em> 💌</h2>
+<div class="banner"><p>"I would like to actually say: Hey I made a $100 today." That line at the bottom of your intake? That's the whole assignment. Let's get you there.</p></div>
+<p class="body">Yolanda, you've been at this for four years. You told me straight: first MLM, then Human Design readings, now coaching. You've spent a lot of money. You've studied a lot. And you've kept going through stretches where it felt like nobody was listening. I want you to really hear this: <b>four years of not quitting is not nothing.</b> Most people stop at month six. You're still here, still building, still learning new modalities, still showing up for moms. That's the source of your authority. Not a certificate. The fact that you know what running on empty feels like from the inside, and you keep refilling anyway.</p>
+<p class="body">In your intake you described the business you want as "a handful of one-to-one clients where we go deep" plus a Skool membership sharing conscious parenting through the lens of Human Design. Then you added that you want Astrology, Gene Keys and tarot too. Here's what I noticed. Your vision is small and cozy and deep. Your to-do list is huge and keeps growing. Those two things are pulling against each other, and that tug is a big part of why you feel tired.</p>
+<p class="body">A lot has moved since you filled in that intake. Your Running on Empty audit landing page went live. You chose your shape: Free, then Premium, then VIP. You locked your platforms: Threads first, Pinterest straight to Skool, Instagram batched, and an honest no to YouTube. December became content month so January can be launch month for your center masterclasses. And you said the thing that sums it all up: "I just want Skool. I just want to have, like, 500 moms in there." This blueprint is built for that Yolanda, the December one.</p>
+<p class="body">You don't have client testimonials in your intake yet, and that's okay. What you do have is proof of a different kind. You built Morning by Design. You built F.L.O.W. You built the Running on Empty audit and its whole booking path. You built the Cosmic Weather Report, the Transit Guide and the Flow Vault. You named your Skool The Aligned Mama Collective. Your Threads posts got real traction when you started reading the daily energy for moms. Every single one of those things points at the same change: <b>a burnt-out mom goes from empty to nourished, and only then can she handle her triggers and start healing.</b> Your words. Your whole business, in one sentence.</p>
+<p class="body">So here's the gap you're standing in. You said you want to start actually talking to people, because right now it feels like you're creating content for the void. You said you want guidance on what to focus on when you sit down to work. And you said you don't want to spend 2027 still hoping money comes your way. Those aren't three problems. They're one. You're a Generator who's been initiating into silence, and the fix is to build a business where you respond to real moms, all day, in small doses. This whole blueprint is the how.</p>
+<div class="bizbox">
+  <div class="tag">💼 What This Means For Your Business</div>
+  <p>Read your three-year vision again: a handful of one-to-one clients, a thriving membership, hanging out with your besties in Skool, making a difference. That's a near-perfect description of a Generator business running correctly. Small, steady, satisfying, built on conversation. <b>The gap isn't effort. You've given plenty of effort. The gap is focus and response.</b></p>
+</div>
+<h3 class="sec">What This Blueprint Does 🗺️</h3>
+<ul class="spark">
+<li>Shows how your Generator energy, Sacral gut, and 3/5 Experimenter/Heretic profile shape how you work, how moms find you, and why your energy fizzles on day three.</li>
+<li>Cracks open your Cross of Contagion and shows why your daily energy readings spread the way they do on Threads.</li>
+<li>Explains your six open centers, and why you feel your moms' burnout in your own body before they say a word.</li>
+<li>Names exactly who The Aligned Mama is for: the outcasts and rebels, the homeschool moms who don't fit anywhere else and are running on empty.</li>
+<li>Makes your business simple: one audit at the front, and three doors after it (the container, Premium, or VIP), all built from things you already made.</li>
+<li>Gives you a real path to your first $100 day, then your first $1K month, without daily posting into silence.</li>
+</ul>
+<h3 class="sec">What This Is NOT</h3>
+<p class="body">It's not a pep talk and it's not a fluffy reading. It's not a magic button either, and it won't do the deep one-to-one work for you. That part is yours, and it's the part you're best at. What it will do is make sure every bit of energy you spend goes somewhere your design actually pays you back. 💛</p>
+<h3 class="sec">Your Anchor Statements ⚓</h3>
+<p class="body">Come back to these when the noise gets loud. Each one is written for your design and your situation.</p>
+<div class="practice">
+  <div class="tag">🧭 When the Noise Gets Loud</div>
+  <ul>
+    <li><b>When you post and nobody responds.</b> Silence isn't a verdict on you. It's a sign you initiated instead of responded. Go find a mom who's already talking and answer her.</li>
+    <li><b>When you stall on day three of your content plan.</b> Your Sacral isn't lazy. It doesn't respond to a blank page. Switch to replying, then repurpose what you said.</li>
+    <li><b>When you think "four years and still nothing."</b> Four years of experiments is your 3rd line doing its job. You know exactly what doesn't work. That's rare, earned knowledge.</li>
+    <li><b>When a new modality calls (tarot, Gene Keys, another bootcamp).</b> Ask your gut. If it's a "yes," it goes under the work you already do. It doesn't become a new business.</li>
+    <li><b>When you feel discouraged and despondent.</b> Ask: is this mine? Your open Solar Plexus picks up every mood in the house and the feed. Clear it before you decide anything.</li>
+    <li><b>When you feel like you need to prove you're a real business.</b> Your open Will is talking. You don't owe anyone proof. One paid mom is a real business.</li>
+    <li><b>When you think you need another title or rebrand.</b> You're not pivoting. You're getting clearer. Same moms, same Human Design.</li>
+    <li><b>When the centers are calling before January.</b> They got a full-body yes and they have a date. An idea with a date doesn't need you today. Idea Garden.</li>
+    <li><b>When you want to spend money on another course.</b> You've invested enough in learning. You said it: December 2027 is not an option. 2027 is the year you collect.</li>
+    <li><b>When you sit down and don't know where to start.</b> That's a decision problem, not a motivation problem. Open She Plans, do the top 1, and tonight write tomorrow's one next thing.</li>
+  </ul>
+</div>
+<div class="feel">Let's begin. ✦</div>
+`;
+</script>
+<script>
+
+CONTENT.design=`
+<div class="eyebrow2">Your Human Design for Business ✦</div>
+<h2 class="title">How You're <em>Wired to Work</em></h2>
+<p class="intro">Yolanda, you're a Generator with a 3/5 profile and Sacral Authority. You've read those words a hundred times. Here they are again, this time pointed straight at The Aligned Mama, your Collective, and that day-three content wall. Read it one tab at a time: Energy Type, Strategy, Authority, then Profile.</p>
+<div class="tabhint"><span class="ar">👇</span> Select each tab below to read that part</div>
+<div class="subtabs" data-group="design">
+  <button class="subtab active" data-sub="d-energy">✦ Energy Type</button>
+  <button class="subtab" data-sub="d-strategy">◆ Strategy</button>
+  <button class="subtab" data-sub="d-authority">★ Authority</button>
+  <button class="subtab" data-sub="d-profile">✧ Profile</button>
+</div>
+<div class="subnav-select" data-group="design"><select class="subnav-dd">
+  <option value="d-energy">✦ Energy Type</option>
+  <option value="d-strategy">◆ Strategy</option>
+  <option value="d-authority">★ Authority</option>
+  <option value="d-profile">✧ Profile</option>
+</select></div>
+
+<div class="subpanel active" id="sub-d-energy">
+  <h3 class="sec">Energy Type: Generator 🔋</h3>
+  <h4 class="sub">First, what an Energy Type actually is</h4>
+  <p class="body">Your Energy Type is the base layer of your chart. There are five of them. It describes how much energy you have on tap, how that energy moves through a day, and how other people are meant to meet you. It sets the rules for how you work, how clients find you, and what kind of business will still feel good to you in five years.</p>
+  <h4 class="sub">Now, yours</h4>
+  <div class="banner"><p>"Your energy is a renewable battery. It only charges on things you actually want to do." ⚡</p></div>
+  <p class="body">You have a defined Sacral, which means you carry steady, renewable life force. When you're doing work you love, you can go for hours and finish the day tired in the good way, the satisfied way. Satisfaction is your signature. It's the feeling that tells you you're on track.</p>
+  <p class="body">The flip side is frustration. When a Generator spends her energy on things her gut never said yes to, the battery drains fast and refuses to recharge. That's the 2-3 days and then nothing you wrote about. That's the despondent feeling after posting into the void. It isn't a character flaw. It's frustration doing its job, telling you that this particular way of working was never a yes.</p>
+  <p class="body">For The Aligned Mama, this is huge. Your best energy goes to depth: a reading, a call, a mom in your Voxer who finally says "I didn't know my open Solar Plexus was why I snap at 4pm." Your worst energy goes to producing content alone at your desk with nobody on the other end. So the business has to be built so that most of your hours are spent responding to real moms, and as few as possible are spent manufacturing posts from scratch.</p>
+  <div class="bizbox"><div class="tag">💼 What This Means For Your Business</div><p>Your income will come from the work that lights you up, done deeply, for a small number of women, again and again. <b>A Generator gets paid for sustained, satisfying work, not for volume or hustle.</b> Every hour you spend frustrated is an hour your Sacral won't give you back.</p></div>
+  <div class="practice stop"><div class="tag">⛔ What You Need to STOP Doing</div><ul>
+    <li><b>Planning a full week of content and forcing it out.</b> Your Sacral doesn't respond to a calendar. It responds to people. The plan dies on day three because it was never alive.</li>
+    <li><b>Posting into platforms that give you nothing back.</b> You said everywhere but Threads is a ghost town. Generators need something to respond to. Ghost towns don't talk back. You already made the call: Threads first, Pinterest in the background, and no more Instagram bursts followed by two silent weeks.</li>
+    <li><b>Buying another course before you've sold what you have.</b> Four years of learning is plenty of fuel. More input is a way to feel busy without risking a "no."</li>
+    <li><b>Adding a new modality every time one excites you.</b> Tarot, Gene Keys and astrology can live inside your daily readings. They don't each need their own offer.</li>
+    <li><b>Pushing through frustration.</b> When it shows up, stop and ask what you said yes to that your gut didn't. Frustration is information, not a challenge to win.</li>
+  </ul></div>
+  <div class="practice start"><div class="tag">✨ What You Need to START Doing</div><ul>
+    <li><b>Responding first, creating second.</b> Spend 15 minutes answering moms on Threads and in your village, then turn your best answer into a post. Your content already exists inside your replies.</li>
+    <li><b>Doing the work that lights you up every single day.</b> Your daily energy read is your Sacral's favorite thing. Protect it like a client session.</li>
+    <li><b>Ending the day with a satisfaction check.</b> Satisfied or frustrated? One word, every night. It's the same Sacral gauge you built into your September portal.</li>
+    <li><b>Booking conversations, not just posts.</b> Every piece of content should invite a mom to talk to you. Talking is where your energy pays off.</li>
+    <li><b>Letting your body be tired in the good way.</b> A Generator who's spent her energy on yeses sleeps well. That's the whole recovery plan. 😴</li>
+  </ul></div>
+</div>
+
+<div class="subpanel" id="sub-d-strategy">
+  <h3 class="sec">Strategy: Wait to Respond 👂</h3>
+  <h4 class="sub">First, what Strategy actually is</h4>
+  <p class="body">Strategy is the way you're designed to engage with the world. Every type has one. It's a small mechanic with an enormous effect on how much resistance you meet in an ordinary week. Follow it and things open. Fight it and you spend your life pushing doors that were built to be pulled.</p>
+  <h4 class="sub">Now, yours</h4>
+  <div class="banner"><p>"Life brings you the question. Your gut gives the answer. You don't have to come up with both." 🌱</p></div>
+  <p class="body">Wait to respond doesn't mean sit on the couch until the phone rings. It means your energy switches on when something shows up outside of you: a question, a comment, an invitation, a mom's DM, a transit you notice, a tarot card you pull. You respond to it, and your Sacral tells you whether it's a yes.</p>
+  <p class="body">Most business advice says the opposite: decide what you want, make a plan, push it out. When you do that, you're initiating, which is a Manifestor's job. It works for about three days, then the energy is gone and the shame shows up. You've been blaming yourself for a strategy problem. Now notice what worked: your Threads posts that got shares and new followers were responses to the day's energy. You were reacting to something real. Your gut loved it, and people felt it.</p>
+  <div class="bizbox"><div class="tag">💼 What This Means For Your Business</div><p>Your marketing plan is a response plan. <b>You don't need more ideas, you need more things to respond to.</b> Threads replies, questions in the Collective, posts in Skool promo groups, comments on your daily read. That's your raw material, and it never runs out.</p></div>
+  <div class="practice"><div class="tag">🌿 What This Looks Like in Real Life</div><ul>
+    <li>A mom replies to your Threads post: "I'm so done today, the kids are fighting and I'm yelling." You respond with three warm lines about energy days and one practical step. On Saturday that reply becomes a scheduled post, word for word.</li>
+    <li>You pull your morning card and check the Sun gate. Something lights you up. That's your response, and that's today's daily read. You don't need a content calendar for this. The sky writes it for you.</li>
+    <li>Someone in the Collective asks why her son melts down every Tuesday. You answer in a 2-minute voice note. That question tells you exactly what to cover in next month's center masterclass. Your curriculum writes itself from what moms ask.</li>
+  </ul></div>
+</div>
+
+<div class="subpanel" id="sub-d-authority">
+  <h3 class="sec">Authority: Sacral 🫁</h3>
+  <h4 class="sub">First, what Authority actually is</h4>
+  <p class="body">Authority is your inner decision-making system. It's the body-based signal that tells you what's true, underneath whatever your mind has to say. Different people have different ones: some gut, some spleen, some emotional. Following yours is how you make decisions you don't spend six months regretting. Your mind is for gathering information, never for the final call.</p>
+  <h4 class="sub">Now, yours</h4>
+  <div class="banner"><p>"Your gut answers before your mind gets a vote. Let it." 💥</p></div>
+  <p class="body">Your decisions live in your belly, in the moment. A Sacral yes sounds like "uh-huh," feels like a lean forward, a little lift of energy. A Sacral no sounds like "unh-unh" and feels like a drop, a heaviness, a sudden interest in the laundry. It's instant. It doesn't need to sleep on it.</p>
+  <p class="body">The catch: it only works with yes or no questions. "What should I post this week?" gives your Sacral nothing to grab. "Do I want to post about bedtime battles today?" gets a clean answer.</p>
+  <p class="body">Here's how you tend to override it. You told me your Sacral got excited about intuitive coaching after Coach Becca's bootcamp, and then your brain scrambled and started mapping every modality you could add. The yes was real. The scramble was your open Head and Ajna taking that yes and turning it into a six-part plan. Your gut said "this." Your mind said "this, and also everything." You described the same thing on our call: "that's exciting, I want to do that now, and I've got all these ideas popping up." The centers were a real yes. The urge to do them all today was your mind.</p>
+  <p class="body">There's one more place this shows up. On December 4 you told me the days you don't post are the days you sit down and don't know where to start. That's your mind trying to decide and do in the same moment. Your Sacral can't answer "what should I do?" It can answer "do I want to do this?" So decide the night before, in yes or no questions, and let the morning just be doing.</p>
+  <div class="bizbox"><div class="tag">💼 What This Means For Your Business</div><p>Every offer, price, collaboration and new idea gets a yes/no gut check before it gets a plan. <b>If you can't hear a clear "uh-huh," it's a no for now.</b> That one rule will save you more money than any course you could buy.</p></div>
+  <div class="practice"><div class="tag">🎯 How to Use This in Business</div><ul>
+    <li>Have someone (me, a friend, Claude) ask you yes/no questions out loud. "Do you want to run the audit at $111 in January?" Your gut answers faster with a voice outside your head.</li>
+    <li>When a shiny new program shows up, don't plan anything. Ask one question: "Do I want to do this now?" Then honor the answer, even if it's boring.</li>
+    <li>On discovery calls, notice your gut about the mom in front of you. An "uh-huh" means invite her in. An "unh-unh" means she's not your client yet, however much you want the sale.</li>
+    <li>Let She Plans hand you a top 3 each morning, then check each one with your gut. Whatever gets the strongest yes goes first. On the crazy homeschool days, the top 1 still counts.</li>
+  </ul></div>
+</div>
+
+<div class="subpanel" id="sub-d-profile">
+  <h3 class="sec">Profile: 3/5, the Experimenter and the Heretic 🧪</h3>
+  <h4 class="sub">First, what a Profile actually is</h4>
+  <p class="body">A Profile is two numbers that describe the role you play and how your life unfolds. The <b>first number is the conscious line</b>, what you can feel and recognize in yourself. The <b>second is the unconscious line</b>, what others see in you long before you see it. Together they shape how you learn, how you build, and what a fulfilling path looks like. Work with your Profile and things move. Fight it and everything feels heavy, even when you're doing it all right.</p>
+  <h4 class="sub">Now, yours</h4>
+  <div class="banner"><p>"You don't learn by reading the manual. You learn by breaking things and then explaining exactly why they broke." 🔧</p></div>
+  <h4 class="sub">Line 3, the Experimenter (Conscious)</h4>
+  <p class="body">Your 3rd line learns by doing, bumping into walls, and finding out what doesn't work. MLM, readings, coaching, three titles in one year: that's not failure, that's your research phase. A 3rd line knows things nobody else does because she tried them for real.</p>
+  <p class="body">The shadow is shame. A 3rd line can look at all her "mistakes" and decide she's the problem. You wrote that you sometimes feel like giving up after four years. That's the shadow talking. The truth is that every experiment that "didn't work" is now a lesson you can teach.</p>
+  <details class="exp"><summary>In Business This Looks Like <span class="pl">+</span></summary>
+  <div class="inner"><ul>
+    <li>You test offers by running them, not by researching them. The $98 container and the audit taught you more than any planning session.</li>
+    <li>You change direction often, and each turn makes the message sharper.</li>
+    <li>Your best content is "here's what I tried and what happened." Moms trust a woman who got it wrong first.</li>
+    <li>Your morning routine kit exists because you tested routines on yourself until one stuck. Your journaling experiment is the same thing: you can't journal on paper, but you can talk it out with Claude. That's a 3rd line discovery, and it's your first behind-the-scenes post.</li>
+  </ul>
+  <h5>How to Work With This</h5><ul>
+    <li>Call everything a 90-day experiment. It takes the pressure off and gives your 3rd line permission to learn.</li>
+    <li>Keep a simple "what I learned" note for each experiment. That's your future content bank.</li>
+    <li>Share your bumps publicly. "I tried posting daily for four years. Here's what I'd tell you instead."</li>
+    <li>Don't restart from zero after a bump. Change one thing and run it again.</li>
+  </ul></div></details>
+  <h4 class="sub">Line 5, the Heretic (Unconscious)</h4>
+  <p class="body">Your 5th line is the one strangers project onto. People who don't know you yet look at you and see the woman who can fix it. That's why moms trust you quickly in a group thread, and also why it can feel scary to be seen. When you deliver a practical solution, your reputation grows. When people expect a miracle you didn't promise, the projection can flip.</p>
+  <p class="body">This is also why most of your clients will come from people who've never met you. Strangers, groups, referrals from someone who heard you speak. The 5th line reaches far, as long as what you offer is practical and grounded.</p>
+  <details class="exp"><summary>In Business This Looks Like <span class="pl">+</span></summary>
+  <div class="inner"><ul>
+    <li>Moms on Threads decide you're "the energy lady" after a single helpful reply.</li>
+    <li>Your offers work best when they promise one practical result: "find your 3 energy leaks," not "heal your whole life."</li>
+    <li>You attract the outcast and rebel moms because a 5th line is a natural heretic. You see what the mainstream misses.</li>
+    <li>Your reputation travels further than your follower count suggests.</li>
+  </ul>
+  <h5>How to Work With This</h5><ul>
+    <li>Be clear about what each offer does and doesn't do. Clear promises protect your reputation.</li>
+    <li>Lead with practical steps. Tarot and transits are the flavor. The step is the meal. 🍲</li>
+    <li>Say yes to visibility in other women's rooms, like other Skool communities, promo groups, podcasts and co-ops. Strangers are your audience.</li>
+    <li>When a projection gets heavy, step back and let your results speak.</li>
+  </ul></div></details>
+  <div class="bizbox"><div class="tag">🤝 How the Experimenter and the Heretic Team Up</div><p>Your 3rd line tries everything and learns what breaks. Your 5th line takes that hard-won knowledge and hands it to strangers as a practical fix. <b>The moms you serve trust you precisely because you didn't get it right the first time.</b> Your four years aren't a gap on your resume. They're your curriculum.</p></div>
+</div>
+`;
+</script>
+<script>
+
+CONTENT.cross=`
+<div class="eyebrow2">Your Soul Purpose ✦</div>
+<h2 class="title">Your Incarnation <em>Cross</em> 🔥</h2>
+<p class="intro">Your Incarnation Cross is made from the four gates where the Sun and Earth sat at your birth and about three months before it. It's the theme your life keeps circling back to, your soul-level job description. Yours is the Right Angle Cross of Contagion (14/8 | 29/30). Contagion means what you carry spreads. When you're lit up, other women catch it. 🕯️</p>
+<div class="banner"><p>You already wrote it yourself: "Where are you investing your energy, and what are you devoted to?" That's your cross, asking you the same question first.</p></div>
+<p class="body">In your October email you named Gate 14 as your "investment expert, devotion expert" energy, and you described moms living in "energetic bankruptcy." You weren't stretching. Your cross is about energy you invest, something new you contribute, the yes you commit to, and the feelings that make it all worth it. Every day you read the sky for a tired mom and hand her one thing to do with her energy, you're living this cross. And every Threads share was your Contagion doing exactly what it's named for.</p>
+<div class="tabhint"><span class="ar">👇</span> Select each tab below. Start with The Four Gates, then Money &amp; Purpose</div>
+<div class="subtabs" data-group="cross">
+  <button class="subtab active" data-sub="c-gates">✦ The Four Gates</button>
+  <button class="subtab" data-sub="c-money">💰 Money &amp; Purpose</button>
+</div>
+<div class="subnav-select" data-group="cross"><select class="subnav-dd">
+  <option value="c-gates">✦ The Four Gates</option>
+  <option value="c-money">💰 Money &amp; Purpose</option>
+</select></div>
+<div class="subpanel active" id="sub-c-gates">
+  <h3 class="sec">Your Soul's Business Contract 📜</h3>
+  <details class="exp" open><summary>Gate 14, Power Skills <span class="meta">Conscious Sun · your lead energy</span><span class="pl">+</span></summary>
+  <div class="inner"><p>This is the loudest part of your chart, the gate you're most aware of. Gate 14 sits in your Sacral and holds the power to turn energy into resources. It's the gate of the right work done with devotion, so that money and abundance come back. When you're doing what you love, Gate 14 makes it pay. When you're doing what you think you should, it quietly stops funding the project.</p><p>That's why "investing energy" is your natural language with moms. You understand, in your body, that energy is currency. <b>The same rule applies to you: put your life force only into work your Sacral is devoted to, and the money follows the devotion.</b></p></div></details>
+  <details class="exp"><summary>Gate 8, Contribution <span class="meta">Conscious Earth · your grounding</span><span class="pl">+</span></summary>
+  <div class="inner"><p>Gate 8 sits in your Throat and wants to contribute something original to the group, something with your fingerprints on it. Morning by Design, F.L.O.W., your Energy Weather Report: those are Gate 8 in action. They're not copies of anyone else's framework.</p><p>The business application: your original frameworks are your products. <b>Stop treating them like free extras and start selling them as the doorway into your world.</b> Gate 8 grounds you when you're making something that's unmistakably yours.</p></div></details>
+  <details class="exp"><summary>Gate 29, Saying Yes <span class="meta">Unconscious Sun · your hidden engine</span><span class="pl">+</span></summary>
+  <div class="inner"><p>Gate 29 is commitment. It's the "yes" that sees something through, all the way to the end. Unconscious means other people see it in you more than you do. Moms feel that once you're in, you're in.</p><p>The shadow is saying yes to too much, then being stretched so thin that nothing finishes. Sound familiar? A Skool, a mini course, an audit, a container, a kit, plus three new modalities. <b>Your gift is perseverance, but only when you commit to fewer things.</b> One yes, held through to the end, will do more for you than ten yeses started.</p></div></details>
+  <details class="exp"><summary>Gate 30, Feelings <span class="meta">Unconscious Earth · your fire</span><span class="pl">+</span></summary>
+  <div class="inner"><p>Gate 30 is the burning desire to feel life fully, and the willingness to go through the experience to find out what it means. It's the fire under your work. You want moms to actually enjoy their motherhood, not just survive it. You said so in your three-year vision.</p><p>In business, Gate 30 is your storytelling. <b>When you name what a mom is feeling, exactly, she catches fire too.</b> That's the Contagion. The shadow is burnout from chasing desire. Your rest is part of the plan.</p></div></details>
+</div>
+<div class="subpanel" id="sub-c-money">
+  <div class="bizbox"><div class="tag">💰 What This Means for Your Money</div>
+    <p>Your money has three natural channels. <b>The first is devotion work (Gate 14):</b> deep one-to-one readings and your container, where your Sacral is fully lit and the value is obvious. <b>The second is original contribution (Gate 8):</b> your audit, with each mom's own blueprint built on frameworks only you made, like Morning by Design and F.L.O.W. <b>The third is the Contagion itself:</b> a community where your energy spreads from one mom to the next. That's your village, and your center masterclasses in Premium, so your Collective earns while you sleep.</p>
+    <p>You said you want to say "Hey I made a $100 today." Your cross says that $100 comes from one of those three channels, never from more effort in the void. It's a small number on purpose. Once it happens once, Gate 29 knows how to repeat it.</p>
+  </div>
+  <h3 class="sec">Your Business as Contagion 🦋</h3>
+  <p class="body">Your mandate is simple. Fill yourself up, then let it spread. A nourished Yolanda posting one honest daily read does more than a depleted Yolanda posting five times. The moms who follow you aren't buying information. They're catching a feeling: "Oh, it's not just me, and there's a reason, and there's one thing I can do." That feeling is your product. 🌸</p>
+  <div class="practice"><div class="tag">✨ Wealth Activation</div><ul>
+    <li><b>Invest before you post (Gate 14).</b> Each morning, ask "Do I have energy to invest today?" If yes, read the energy. If no, repost an old one. Never post on empty.</li>
+    <li><b>Let your frameworks open the door (Gate 8).</b> Morning by Design and F.L.O.W. stay free in the village, and they lead to the audit.</li>
+    <li><b>Commit to what already has a date (Gate 29).</b> December is content month, January is the first center. The audit stays your one-to-one offer. No new offers until 10 moms have bought it.</li>
+    <li><b>Lead with feeling (Gate 30).</b> Open every post with what she feels right now, before any gate, card or planet.</li>
+    <li><b>Track the spread.</b> Note every share, reply and DM. Contagion grows quietly before it shows up as money.</li>
+  </ul></div>
+  <div class="mantra"><div class="tag">Money Mantra</div><div class="txt">"When I invest my energy in what I'm devoted to, the money catches up to me."</div></div>
+</div>
+`;
+</script>
+<script>
+
+
+CONTENT.soul=`
+<div class="eyebrow2">Your Soul's Correction ✦</div>
+<h2 class="title">What You Came Here <em>to Grow Into</em> 🌱</h2>
+<p class="intro">One more layer, from a different tradition, and I'll keep it short and plain. In Kabbalah, the Tikkun is the soul's correction: the thing you came into this life to grow toward.</p>
+<p class="body">The idea has two parts. You arrived already holding a set of gifts, things you've mastered so well they feel like breathing. And you arrived with an edge, something you came here to grow into. The gifts are real and brilliant. They're also the hiding place, because they cost you nothing.</p>
+<p class="body">Why this matters for The Aligned Mama: build around your comfortable gifts and you'll hit the same ceiling forever. Build around your edge and things start to move. <b>Your business is supposed to serve your growth, not protect your comfort.</b></p>
+<div class="ba">
+  <div class="h b">What you've mastered</div><div class="h a">What you came here for</div>
+  <div class="c left">South Node in Capricorn, 9th house. In Human Design, Gate 58, the gate of vitality and the urge to improve.</div><div class="c">North Node in Cancer, 3rd house. In Human Design, Gate 52, the gate of stillness and focus, sitting in your Root.</div>
+</div>
+<h3 class="sec">What You've Already Mastered 🎓</h3>
+<p class="body">You are a born student and a born planner. You love a system. You love learning the big frameworks: Human Design, astrology, Gene Keys, tarot, the planets that rule each day of the week. You can build a five-layer Energy Weather Report before breakfast. You can map a five-day classroom, a 90-day container and a nine-month membership in a single afternoon. Planning and studying are where you feel safe and capable.</p>
+<p class="body">And it's real mastery. F.L.O.W. is beautifully structured. Your audit has three clear steps. You've learned more about energy in four years than most practitioners learn in ten.</p>
+<p class="body">Now the turn. This is also where you go when business feels hard, because it has never once failed you. When posting feels scary, you plan. When nobody responds, you study a new modality. When money doesn't come, you buy another program. You wrote it yourself: "I know what i need to do, I know how to do it, I plan the shit out of my week." The planning is the comfort zone.</p>
+<ul class="spark">
+<li>Planning the whole week of content instead of talking to one mom today.</li>
+<li>Adding astrology, Gene Keys and tarot before selling the offers you already have.</li>
+<li>Signing up for another bootcamp when the last one excited you.</li>
+<li>Rebuilding the framework (ROOT became FLOW) instead of filling it with buyers.</li>
+<li>Writing big strategic proposals, even asking Gemini to help, when a five-line DM would do.</li>
+<li>Getting so excited about the centers that December's boxes slip. "Centers are calling you," you said. They are. They can wait until January.</li>
+<li>Teaching the whole system when a tired mom needs one step.</li>
+</ul>
+<p class="body">None of that is a flaw. <b>That's mastery, being used as a hiding place.</b></p>
+<h3 class="sec">What You Came Here to Grow Into 🏡</h3>
+<div class="banner"><p>"You came here to talk to the women in front of you, warmly and simply, one at a time, every day."</p></div>
+<p class="body">Here's the paragraph I most want you to read. In your intake, I asked what you most want for your business right now. You wrote: <b>"To start actually talking to people, right now it feels like i am creating content for the void."</b> Yolanda, that sentence is a word-for-word description of your growth edge. Your soul came here to leave the lecture hall and go to the kitchen table. Everyday conversations. Local, warm, nurturing, mom to mom. Of course it's your biggest frustration. That's what an edge feels like from the inside.</p>
+<p class="body">And your three-year vision says the same thing with the volume up: "Just hanging out with my besties in Skool and actually making a difference in the world." Not a curriculum. Not a stage. Hanging out. That's the edge, fully grown.</p>
+<div class="bizbox">
+  <div class="tag">✨ And Your Human Design Agrees</div>
+  <p>The Human Design side of your growth edge sits in your Root, the pressure center, and it carries one instruction: be still, and focus on one thing until it's done. Not ten things. One.</p>
+  <p>You asked me for exactly this on our call: "do this, then this, and we're not looking at the next thing until that's done." That's not a planning preference, Yolanda. That's your soul's growth edge, asking out loud.</p>
+  <p>So here's the reframe. This blueprint keeps telling you to cut back, stop adding, pick one offer. That might sound like a limit you have to manage. <b>It's actually half of your soul's assignment.</b> Focus is the growth. Talking is the growth. Together they're the whole thing.</p>
+</div>
+<h3 class="sec">Your Comfort Zone and Your Growth Edge ⚖️</h3>
+<p class="body">What each one actually looks like in a working week.</p>
+<div class="ba">
+  <div class="h b">Your comfort zone</div><div class="h a">Your growth edge</div>
+  <div class="c left">Planning everything you could possibly do this month.</div><div class="c">Opening She Plans and doing today's top 1.</div>
+  <div class="c left">Studying a new modality.</div><div class="c">Using the one you already know to help one mom today.</div>
+  <div class="c left">Building another framework or classroom.</div><div class="c">Promoting the village you already built, before it's perfect.</div>
+  <div class="c left">Writing a long strategic proposal.</div><div class="c">Sending a two-line voice note: "Hey, saw your post. Want to chat?"</div>
+  <div class="c left">Teaching the whole chart.</div><div class="c">Giving one practical step for tonight's bedtime.</div>
+  <div class="c left">Starting three projects with excitement.</div><div class="c">Finishing one, quietly, before starting the next.</div>
+  <div class="c left">What happens: a beautiful plan, an empty inbox, a tired Yolanda.</div><div class="c">What happens: real conversations, your first paid moms, a satisfied Yolanda.</div>
+</div>
+<p class="body">Every item in that left column is something you're genuinely good at. That's the whole trap. The comfort zone never feels like a mistake while you're in it. It feels like being productive. 😅</p>
+<h3 class="sec">Where This Shows Up in Your Money 💰</h3>
+<p class="body">The planet that governs your comfort zone sits in the part of your chart about one-to-one relationships, right next to the most intense energy you carry. In plain English: your sense of worth gets tangled up with other people. You hand your money to the experts (MLM, programs, bootcamps) and wait for their system to make you legitimate, and you hesitate to ask other people to pay you until you feel "ready" enough.</p>
+<p class="body">It's the same leak you'll find in your Wealth Codes tab under Power Skills: energy flowing out to learning and in to nobody's invoice. Two systems, one leak, found twice. The fix is the same in both: charge for what you already know.</p>
+<h3 class="sec">The Weight You've Been Carrying 🪨</h3>
+<p class="body">There's a heavy, serious energy in your chart that sits right where you meet other people. It tends to make a woman feel like she has to earn her place, work twice as hard, and carry it all alone. It can make every "no" feel like proof.</p>
+<p class="body">You named it in your intake without knowing: "I get discouraged often and very dispondend posting into the void. Honestly sometimes i feel like just giving up because i have been trying to earn an income online for 4 years now." That's the weight.</p>
+<p class="body">Here's what nobody tells you about it. This kind of energy matures late. It's slow in your twenties and thirties, and then, somewhere in your forties, it turns into real, earned authority, the kind people trust without asking for credentials. You're 44. You're not behind. You're arriving on schedule. 🕰️</p>
+<div class="mantra"><div class="tag">Your Correction, In One Sentence</div><div class="txt">"I've mastered learning and planning. I came here to sit at the kitchen table with one mom at a time, and finish what I start."</div></div>
+<div class="practice">
+<div class="tag">🌱 What To Do About It</div>
+<ul>
+  <li><b>Say your price out loud to a real mom this week.</b> "The audit is $111." Practice it until it's boring.</li>
+  <li><b>Finish one thing before you start another.</b> Get the audit to 10 buyers before you build anything new.</li>
+  <li><b>Serve many through one conversation.</b> When you answer one mom, post the answer so a hundred moms see it.</li>
+  <li><b>Close the course tabs.</b> No new programs or bootcamps until April 2027. You've studied enough. Now you teach.</li>
+  <li><b>Schedule your conversations, not just your content.</b> Two 15-minute response windows a day in the groups. Put them in your calendar like client calls.</li>
+  <li><b>When it gets hard, notice which way you drift.</b> If you catch yourself opening a new planner or a new course, that's the retreat. Turn around and send one message to one mom instead.</li>
+</ul>
+</div>
+`;
+
+CONTENT.ceo=`
+<div class="eyebrow2">Next Level Identity &#10022;</div>
+<h2 class="title">You, <em>Wealthy CEO</em> &#128081;</h2>
+<p class="intro">Read this tab slowly, out loud when you can. It's written in the present tense on purpose: the version of you with the success you desire already exists now, underneath the layers. She's here. So this page speaks straight to her, which means it speaks straight to you. Come back every morning until it feels like describing your ordinary Tuesday. Because it will.</p>
+<div class="banner"><p>"You're already her. This page is just your body catching up to what your spirit decided long ago."</p></div>
+<p class="body">Take a breath, Yolanda. Let your shoulders drop. You're the woman with a handful of deep one-to-one clients, a Collective full of moms who feel like besties, and a business that pays you for the thing you'd do for free. Step into her for the next five minutes. She's comfortable in here. 🌙</p>
+<h3 class="sec">This Is You &#128302;</h3>
+<div class="duo">
+  <div class="bigcard"><h3>How You Think &#129504;</h3><p>You think like a woman whose energy is valuable. Before anything gets your time, you ask the question you teach every mom: "Is this where I want to invest my life force today?" The answer comes fast, and you trust it.</p><p>Your mind is a beautiful library, and you visit it for fun. Your days are run by your gut. You think in one-thing-at-a-time, and that one thing gets finished.</p></div>
+  <div class="bigcard"><h3>How You Move &#128171;</h3><p>You move like a Generator who loves her work. You wake up, read the day's energy, and something lights you up. You follow it. You spend your hours responding to moms who are already talking to you, and you end the day tired in the delicious way.</p><p>You experiment with joy. Each new idea is a lab, each result is a lesson, and each lesson becomes content that strangers share. Your reputation walks into rooms before you do.</p></div>
+  <div class="bigcard"><h3>How You Decide &#127754;</h3><p>You decide in a heartbeat. "Uh-huh" means yes. "Unh-unh" means no. Your gut answers before your mind gets a vote, and you let it.</p><p>You wait for life to bring you the question: the DM, the group post, the invitation to speak. Then you answer from your belly. Decisions feel light because they are. Your yes is clean, and so is your no.</p></div>
+  <div class="bigcard"><h3>How You Receive &#128142;</h3><p>You say your prices with a smile. "The audit is $111." "VIP is $111 a month." Moms say yes, pay, and thank you. Money arrives in your PayPal like a friend popping in for coffee.</p><p>You receive praise easily. You receive help easily. You receive rest easily. Your energy flows in as freely as it flows out, and the Collective grows because you're full.</p></div>
+</div>
+<h3 class="sec">A Day in Your Field &#127749;</h3>
+<p class="body">Your morning starts quiet. Coffee, your card pull, a glance at the Sun gate. You do your Morning by Design ritual first, before anyone needs you, because you're the woman who fills her own cup before she pours. By the time the house wakes up, today's energy read is written, and it took twenty minutes because the sky handed it to you. Your week's posts went out on schedule from Saturday's batch. Your top 3 is already waiting for you.</p>
+<p class="body">At midday you're on a 60-minute Running on Empty audit with a homeschool mom who found your daily read on Threads last week. You show her the three places her energy is leaking, she picks one, and you watch her face soften as she realizes it was never her fault. She books the 90-day container before the call ends. Your Voxer pings with a message from a container client: "I didn't yell today." In the Collective, three moms are sharing their wins from F.L.O.W. Day 2, and the new members from this month's center masterclass are asking such good questions.</p>
+<p class="body">In the evening you close your laptop early. You check your gut: satisfied. You glance at your sales for the week and smile, because you made $100 before lunch on Monday, and it's become a normal thing. You fall asleep in the feeling of a life that's already yours. 💤</p>
+<h3 class="sec">Say It With Me &#128293;</h3>
+<p class="body"><em class="i">I am the Aligned Mama whose business already works. I invest my energy only in what I'm devoted to, and it pays me back. I talk to real moms every day, and they're glad I showed up. I finish what I start. I say my prices with a smile, and money comes to me easily. I am full, and my fullness is contagious.</em></p>
+<div class="bizbox">
+  <div class="tag">&#128188; What This Means For Your Business</div>
+  <p><b>Identity comes before strategy, and yours point at the same woman.</b> Every tab in this blueprint describes YOUR mechanics. So embodying this frequency and following your design are one move, done daily until it's simply who you are.</p>
+  <p>A nourished Yolanda is your best marketing. Moms running on empty don't follow advice. They follow a woman who looks like she's found the refill.</p>
+</div>
+<div class="practice">
+  <div class="tag">&#10024; Daily Activation</div>
+  <ul>
+    <li><b>The morning read, five minutes.</b> Open this tab and read it out loud. Your voice installing your own identity.</li>
+    <li><b>Move as her for one task.</b> Pick your first task of the day and do it fully in this frequency: the posture, the calm, the certainty.</li>
+    <li><b>The decision filter.</b> Before you answer, price, or commit to anything, come back to this page in your body first. Then ask your gut the yes or no question out loud and take the first answer.</li>
+    <li><b>Speak from it once a day.</b> One voice note, post, or reply delivered fully in this frequency.</li>
+    <li><b>Evening revision.</b> Take one moment from today and replay it the way you just read yourself living. Feel it real as you drift off. Familiar wins.</li>
+  </ul>
+</div>
+`;
+
+CONTENT.open=`
+<div class="eyebrow2">Your Wisdom Centers &#10022;</div>
+<h2 class="title">Your Six <em>Open Centers</em> &#128302;</h2>
+<p class="intro">You have six open centers, Yolanda: Head, Ajna, Throat, G, Will and Solar Plexus. That's a lot of open. Open centers take in and amplify the energy around you. They shape you first: how you feel in a room, where noise pushes you around, and where your deepest wisdom grows. They shape your business. And they're where your soulmate client comes from, because you've felt her exact struggles in your own body. 🫶</p>
+<p class="body">Each center below covers how it affects you, how to work with it, how it shows up in your business, and then how you feel your soulmate client through it. Tap each one to open it.</p>
+<p class="body">Here's something to notice before you start. Your nine-month center masterclasses launch in January, and six of those nine centers are open in your own chart. You don't teach these from a textbook. You teach them from your own body. The Content Topics at the bottom of each center below are a ready-made outline for that month's masterclass. 🎁</p>
+${bgBlock(["head","ajna","throat","g","will","solar"],"<h4>Yolanda's Bodygraph</h4><div class='row'><span class='sw def'></span><div><b>Defined (3):</b> Sacral, Spleen, Root. Your steady engine, your instant gut instinct, and your drive, all connected in one line.</div></div><div class='row'><span class='sw undef'></span><div><b>Open (6):</b> Head, Ajna, Throat, G, Will, Solar Plexus. Highlighted here. This is where you absorb, amplify, and grow your wisdom.</div></div><div class='note'>Six open centers is why you can feel a burnt-out mom from across a Threads feed.</div>")}
+<details class="exp" open><summary>😢 Open Solar Plexus, the emotional sponge <span class="pl">+</span></summary>
+<div class="inner">
+  <h5>How It Affects You</h5>
+  <p>The Solar Plexus is the center of emotions and moods. Yours is open, so you take in everyone's feelings and turn the volume up. When the kids are cranky, you're crankier. When a mom in the group is despairing, you feel it in your chest. You wrote that you often feel "discouraged" and "very despondent." A lot of that heaviness isn't yours. You're carrying the mood of the house, the feed, and four years of other people's expectations.</p>
+  <h5>Working With It</h5>
+  <p>Before you decide anything, especially "should I give up," ask: "Is this feeling mine, or did I pick it up?" Step away from people for 20 minutes and see what's left. What stays is yours. What fades never was. Your Sacral gives the answer, so you never need to wait out a mood to decide.</p>
+  <h5>In Your Business</h5>
+  <p>Don't make business decisions after scrolling, after a hard homeschool morning, or after a heavy client call. Decide in the morning, after your ritual, when your field is clear.</p>
+  <div class="feel">"By 4pm I'm snapping at my kids, and I don't even know why. Then I lie awake feeling like the worst mother alive."</div>
+  <p>You've lived this. That's why you can tell a mom, with total certainty, "That isn't all yours." The woman who soaks up her kids' meltdowns and calls it "just being a mom" is your soulmate client raising her hand.</p>
+  <h5>Your Soulmate Client Struggles With</h5><ul>
+  <li>Feeling every mood in the house as her own.</li><li>Snapping at the kids, then drowning in guilt.</li><li>Thinking she's "too sensitive" for homeschooling.</li><li>Never having a quiet moment to feel her own feelings.</li>
+  </ul>
+  <h5>Use This in Your Messaging</h5><ul>
+  <li>"You're carrying everyone's mood in your house. Here's how to put some of it down."</li><li>"Your kids aren't 'being difficult' today. Look at the energy."</li>
+  </ul>
+  <h5>How You Help Her Move Through This</h5>
+  <p>You show her the daily energy so she knows when a hard day is the sky and not her parenting. You give her one grounding step and a tapping round for the moment she feels it rising. You feel her here, and then you clear it, so you don't carry her home.</p>
+  <h5>Content Topics</h5>
+  <p>Why you snap at 4pm &middot; emotional days in the transits &middot; feeling your kids' moods &middot; guilt after yelling &middot; the 20-minute reset &middot; is it mine or theirs? &middot; full moon homeschool days &middot; sensitive mom, sensitive kids</p>
+</div></details>
+<details class="exp"><summary>💪 Open Will, the worth center <span class="pl">+</span></summary>
+<div class="inner">
+  <h5>How It Affects You</h5>
+  <p>The Will (or Heart) center is about willpower, promises, and self-worth. Yours is open, so you don't have consistent willpower, and you were never supposed to. You named it yourself on December 4: "As my will center is undefined motivation is not something i have consistent energy to." Exactly right. The conditioning says, "Prove yourself. Push harder. Show you're a real business." It's the voice behind "I want to actually say I made $100 today." It's also the voice that made MLM and bootcamps feel like the answer.</p>
+  <h5>Working With It</h5>
+  <p>Stop making promises you have to power through. No "I'll post every day for 30 days." Ask your gut instead. The catch question: "Am I doing this because I want to, or to prove I'm worth something?"</p>
+  <h5>In Your Business</h5>
+  <p>Price from your chart, not from your worth. Your prices are already set ($111 audit, then the container, Premium or VIP). Don't discount to feel safe, and don't over-deliver to prove value. Fixed prices and clear boundaries protect an open Will.</p>
+  <div class="feel">"Every other homeschool mom seems to have it together. I'm the only one who can't keep a routine."</div>
+  <p>You know that comparison spiral from the inside, the endless proving and the feeling of never being enough. That woman, comparing herself on a Tuesday night, is your soulmate client.</p>
+  <h5>Your Soulmate Client Struggles With</h5><ul>
+  <li>Comparing herself to the "perfect" homeschool moms online.</li><li>Promising herself a new routine and quitting by Thursday.</li><li>Feeling she has to earn rest.</li><li>Undervaluing what she does all day.</li>
+  </ul>
+  <h5>Use This in Your Messaging</h5><ul>
+  <li>"You're not lazy. You're running on empty, and here's why."</li><li>"You don't have to earn your rest. Your design never asked you to."</li>
+  </ul>
+  <h5>How You Help Her Move Through This</h5>
+  <p>You replace willpower with design. Instead of a routine she has to force, you give her Morning by Design shaped to her type. You feel her proving, and you don't join in. Your own fixed prices are a quiet lesson for her.</p>
+  <h5>Content Topics</h5>
+  <p>Why routines fail &middot; willpower is a myth for most moms &middot; comparison culture in homeschooling &middot; rest without earning it &middot; promises to yourself &middot; the Sunday-night plan &middot; your worth isn't your output</p>
+</div></details>
+<details class="exp"><summary>🗣️ Open Throat, the voice center <span class="pl">+</span></summary>
+<div class="inner">
+  <h5>How It Affects You</h5>
+  <p>The Throat is about speaking, being seen, and making things happen. Yours is open, so there's pressure to talk, to post, to be visible, and that pressure comes and goes. "Creating content for the void" lands hard because an open Throat feels unheard when there's nobody to respond to. And it's why some days the words flow and others they won't come.</p>
+  <h5>Working With It</h5>
+  <p>Speak when you're asked. Your Throat is strongest when you're answering a question, because then you're responding and your Sacral is lit. The catch question: "Am I speaking to fill the silence, or because someone asked?"</p>
+  <h5>In Your Business</h5>
+  <p>Your best content comes from replies, voice notes and live answers, not from blank-page posts. Threads worked because it's a conversation app. Build around that.</p>
+  <div class="feel">"I keep trying to explain to my partner how tired I am, and the words just don't come out right. Nobody hears me."</div>
+  <p>The mom who feels unheard in her own house is yours. You give her words for what she's feeling.</p>
+  <h5>Your Soulmate Client Struggles With</h5><ul>
+  <li>Not knowing how to say what she needs.</li><li>Feeling invisible in her own home.</li><li>Over-explaining every decision she makes.</li><li>Staying quiet in mom groups for fear of judgment.</li>
+  </ul>
+  <h5>Use This in Your Messaging</h5><ul>
+  <li>"You don't need to explain your exhaustion. Here's the language for it."</li><li>"You're not too much. You've just never been asked the right question."</li>
+  </ul>
+  <h5>How You Help Her Move Through This</h5>
+  <p>You hand her language: her type, her needs, a sentence she can say to her family. You don't force her voice. You answer her questions until her own words come.</p>
+  <h5>Content Topics</h5>
+  <p>Saying what you need &middot; asking your partner for help &middot; homeschool judgment &middot; scripts for hard days &middot; being seen as a mom &middot; voice notes instead of essays &middot; posting without the pressure</p>
+</div></details>
+<details class="exp"><summary>🧭 Open G, the identity center <span class="pl">+</span></summary>
+<div class="inner">
+  <h5>How It Affects You</h5>
+  <p>The G center holds identity, direction and love. Yours is open, so your sense of who you are shifts with the environment. Mom Coach. Intuitive and Energetics Guide. Human Design Guide for Homeschool Moms. Three titles in a few months isn't confusion. It's an open G trying on identities. Your wisdom here is that you can see who someone else is, clearly, while you're still figuring out who you are.</p>
+  <h5>Working With It</h5>
+  <p>Your direction comes from the right places and the right people. If a space feels wrong, it's the space, not you. The catch question: "Do I feel like myself here?"</p>
+  <h5>In Your Business</h5>
+  <p>Pick one title and hold it for 12 months: Human Design Guide for Homeschool Moms Running on Empty. Your G will want to rename it. Let it, in your journal, not in your bio.</p>
+  <div class="feel">"I used to know who I was. Now I'm just Mom, Teacher, Cook, Referee. Where did I go?"</div>
+  <p>The mom who lost herself in homeschooling is your soulmate client. You've had to find yourself over and over, so you know the road back.</p>
+  <h5>Your Soulmate Client Struggles With</h5><ul>
+  <li>Losing her identity in motherhood.</li><li>Feeling like an outcast, not fitting any mom group.</li><li>Not knowing what she wants anymore.</li><li>Feeling lost in her own home.</li>
+  </ul>
+  <h5>Use This in Your Messaging</h5><ul>
+  <li>"You're not lost. You're just buried under everyone else's needs."</li><li>"For the moms who don't fit in anywhere else. You fit here."</li>
+  </ul>
+  <h5>How You Help Her Move Through This</h5>
+  <p>You show her her chart, and she finally sees herself on paper. Her type, her gifts, her direction. You feel her searching, and you hand her a mirror, not a new identity to carry.</p>
+  <h5>Content Topics</h5>
+  <p>Losing yourself in motherhood &middot; the outcast mom &middot; finding you again &middot; your chart as a mirror &middot; places that drain you &middot; homeschool community that fits &middot; who you are under the roles</p>
+</div></details>
+<details class="exp"><summary>🌀 Open Head, the inspiration center <span class="pl">+</span></summary>
+<div class="inner">
+  <h5>How It Affects You</h5>
+  <p>The Head center holds inspiration, questions and mental pressure. Yours is open, so you're flooded with ideas and questions from everywhere: a bootcamp, a Threads post, a new modality. In your own words: "my brain scrambled." In November you told me 100+ Skool notifications a day felt "very overwhelming." That's open Head pressure. Every exciting idea feels like it needs an answer right now.</p>
+  <h5>Working With It</h5>
+  <p>Write the idea down and let it go. Not every question is yours to answer. The catch question: "Is this mine to figure out, or just interesting?"</p>
+  <h5>In Your Business</h5>
+  <p>Use the Idea Garden in She Plans. Ideas sit there until it's their time, and your head gets to let go. Turn off most Skool notifications, too. Your open Head doesn't need 100 more questions a day.</p>
+  <div class="feel">"I've got a hundred tabs open in my brain, lesson plans, laundry, meals, and I can't think straight."</div>
+  <p>The mom whose mind never stops is your soulmate client. You've had the scrambled brain. You know how to quiet it.</p>
+  <h5>Your Soulmate Client Struggles With</h5><ul>
+  <li>Racing thoughts at night.</li><li>Too many homeschool philosophies to choose from.</li><li>Feeling pressure to have every answer for her kids.</li><li>Starting ten things and finishing none.</li>
+  </ul>
+  <h5>Use This in Your Messaging</h5><ul>
+  <li>"If your thoughts are racing and the kids won't settle, this is why."</li><li>"You don't have to answer every question today."</li>
+  </ul>
+  <h5>How You Help Her Move Through This</h5>
+  <p>You give her the daily energy and one thing to do. One. That alone is relief for an open Head. You feel her mental noise and model the calm.</p>
+  <h5>Content Topics</h5>
+  <p>Mental load &middot; racing thoughts &middot; too many curriculums &middot; one thing a day &middot; head-heavy transits &middot; the brain dump &middot; quieting the shoulds</p>
+</div></details>
+<details class="exp"><summary>🧠 Open Ajna, the certainty center <span class="pl">+</span></summary>
+<div class="inner">
+  <h5>How It Affects You</h5>
+  <p>The Ajna is where you process ideas and form opinions. Yours is open, so you can see many perspectives, and you feel pressure to be certain. That's why you love frameworks so much. Systems feel like certainty. It's also why you'll rewrite a plan instead of trusting it.</p>
+  <h5>Working With It</h5>
+  <p>You don't need to be certain to begin. Your Sacral is certain enough. The catch question: "Am I trying to be sure, or trying to be right?"</p>
+  <h5>In Your Business</h5>
+  <p>Stop perfecting your frameworks. F.L.O.W. is good. Let your clients' feedback shape the next version, not another planning session.</p>
+  <div class="feel">"I've read every homeschooling book. I still don't know if I'm doing it right."</div>
+  <p>The mom stuck in research is yours. You've lived in research mode, and you know the way out is doing.</p>
+  <h5>Your Soulmate Client Struggles With</h5><ul>
+  <li>Second-guessing every decision.</li><li>Needing to be sure before she starts.</li><li>Information overload.</li><li>Trusting experts over herself.</li>
+  </ul>
+  <h5>Use This in Your Messaging</h5><ul>
+  <li>"If you said yes this morning and already regret it, read this."</li><li>"You don't need another book. You need your own authority."</li>
+  </ul>
+  <h5>How You Help Her Move Through This</h5>
+  <p>You teach her her authority, so decisions come from her body instead of her bookshelf. You feel her doubt and you don't argue with it. You hand her a simpler way to decide.</p>
+  <h5>Content Topics</h5>
+  <p>Decision fatigue &middot; your authority explained &middot; the regret cycle &middot; doing it "right" &middot; trusting yourself over experts &middot; research mode &middot; one decision a day</p>
+</div></details>
+<h3 class="sec">Clearing Your Open Centers &#9729;&#65039;</h3>
+<p class="body">Open centers mean you collect all day: the clients you feel, the rooms you're in, the feed you scroll. By evening you can be carrying overwhelm that isn't yours, fear that isn't yours, and pressure that was never yours to solve. Clearing is how you give it all back. For a design like yours it's sacred hygiene, as regular as brushing your teeth, and it's what keeps your sensitivity a gift instead of a weight.</p>
+<div class="banner"><p>"Thank you for the lessons. I now send you back with love to where you came from, transmuted in light."</p></div>
+<p class="body">Everything you pick up came to teach you something, so nothing gets shoved out or rejected. It gets thanked, blessed, and returned. Here's the practice I use myself, every single day.</p>
+<ol class="steps">
+<li><b>Settle in.</b> Sit or stand comfortably, close your eyes, and take a few slow breaths until you feel yourself land in your body.</li>
+<li><b>Imagine a cloud above your head.</b> Soft, ready, waiting. This cloud can hold anything you give it.</li>
+<li><b>Let what isn't yours start to move.</b> Imagine all the energy sitting in your open centers that isn't yours beginning to rise. Feel it move up through your chakras, one by one, out through the top of your head, and into the cloud.</li>
+<li><b>Stay until you feel done.</b> No rushing. Some days it's thirty seconds, some days it's a few minutes. Your body knows when the last of it has lifted.</li>
+<li><b>Say the words.</b> To yourself or out loud: <em class="i">"Thank you for the lessons. I now send you back with love to where you came from, transmuted in light."</em></li>
+<li><b>Watch the cloud go.</b> See it rise up into the sky, carrying everything with it, to be transmuted and sent back as light.</li>
+<li><b>Come back to you.</b> One more slow breath into your own field. Notice how much lighter and quieter you feel. That quiet is you.</li>
+</ol>
+<div class="practice">
+  <div class="tag">&#10024; When to Clear</div>
+  <ul>
+    <li><b>After client sessions.</b> Especially the deep ones. Their energy visited your body to be understood, and this is how it leaves.</li>
+    <li><b>After time in groups and after scrolling.</b> Hours in the room, or in the feed, means hours of collecting.</li>
+    <li><b>Before big decisions.</b> A clear field makes clean decisions. Clear first, then feel into it, so you're reading YOUR signal.</li>
+    <li><b>When a mood arrives out of nowhere.</b> Sudden fear or doubt with no story attached? Run the cloud. If it lifts, it was never yours.</li>
+    <li><b>Know what you're clearing.</b> Heavy discouragement after scrolling is your open Solar Plexus. The urge to prove you're a real business is your open Will. The scrambled, hundred-tabs brain is your open Head and Ajna. The "who am I, should I rename everything" wobble is your open G. The pressure to post something, anything, is your open Throat. Name it, then send it up.</li>
+  </ul>
+</div>
+`;
+
+
+CONTENT.defined=`
+<div class="eyebrow2">Your Power Centers ✦</div>
+<h2 class="title">Your Steady <em>Engines</em> 🌟</h2>
+<p class="intro">Defined centers are your fixed, reliable energy. They work the same way every day, no matter who's in the room. You have three: Sacral, Spleen and Root. They're linked by two channels, 34-57 (the Channel of Power) and 28-38 (the Channel of Struggle), which makes you a single definition. All three engines talk to each other in one continuous line. 🔗</p>
+<p class="body">Here's why that matters. Six open centers make you a deep feeler. Three defined, connected engines give you a solid core to feel from. That combination is what makes you a great guide for burnt-out moms: you can feel everything they feel without falling apart. Tap each one to open it.</p>
+${bgBlock(["sacral"],"<h4>Your Power Line</h4><div class='row'><span class='sw def'></span><div><b>Sacral, Spleen, Root:</b> defined and connected. Sacral is highlighted, your engine for every yes.</div></div><div class='row'><span class='sw undef'></span><div><b>Head, Ajna, Throat, G, Will, Solar Plexus:</b> open. Your wisdom centers.</div></div><div class='note'>Channels 34-57 and 28-38 tie all three into one steady line.</div>")}
+<details class="exp" open><summary>🔋 Defined Sacral, your life force <span class="pl">+</span></summary>
+<div class="inner">
+  <p>Your Sacral is your engine: renewable energy, fertility, the gut "uh-huh." Defined means it's always there, ready to work, as long as it's working on something it wants. It holds your Gate 14 (power skills and resources), Gate 29 (the committed yes) and Gate 34 (raw power).</p>
+  <p>In your sessions, this is the steady presence a mom feels when she's falling apart and you're not. You can sit with her for an hour and still have energy afterward, if the work lit you up.</p>
+  <h5>Practical Bit</h5><p>Fill your calendar with the work your Sacral loves (readings, audits, container calls) and limit the work it doesn't (blank-page content, admin) to short, timed blocks.</p>
+</div></details>
+<details class="exp"><summary>⚡ Defined Spleen, your instant knowing <span class="pl">+</span></summary>
+<div class="inner">
+  <p>Your Spleen is your intuition, your body's in-the-moment survival sense. Defined means you get quiet, one-time hits: "not this," "call her," "this is off." Through the Channel of Power (34-57), your gut energy and your intuition are wired together. You act on instinct, and the action has real power behind it. That's the "intuitive" piece you felt drawn to after Coach Becca's bootcamp. It's not new. It's built in.</p>
+  <p>In sessions, this is when you just know what a mom needs before she says it. In readings, it's the intuitive hit that makes her cry because it's so specific.</p>
+  <h5>Practical Bit</h5><p>Your Spleen speaks once, quietly, and doesn't repeat itself. When you get a hit on a call, say it. Don't wait for your mind to approve it.</p>
+</div></details>
+<details class="exp"><summary>🌋 Defined Root, your drive <span class="pl">+</span></summary>
+<div class="inner">
+  <p>Your Root is pressure and drive, the fuel that gets things moving. Defined means you have a steady, consistent pressure to keep going. Through the Channel of Struggle (28-38), you're designed to fight for what's meaningful. You'll push through hardship if the purpose is real. That's why you haven't quit in four years.</p>
+  <p>The shadow is struggling for things that aren't meaningful, or struggling alone. Struggling to post into silence isn't the good kind. Fighting for moms who are drowning is.</p>
+  <h5>Practical Bit</h5><p>Point your fight at a purpose, not at the algorithm. When you feel the struggle, ask: "Is this a fight worth having?" If it's not about a mom, drop it.</p>
+</div></details>
+<div class="bizbox">
+  <div class="tag">💼 What This Means for How You Work</div>
+  <p>Your three engines form one line: Sacral power, Spleen instinct, and Root drive. You're a single definition, so you don't need anyone else to feel whole. Your energy is self-contained. Your power cluster (34-57) is why your intuition lands with force. Your struggle cluster (28-38) is why you keep going when it's hard. When you teach the Sacral, Spleen and Root in your center masterclasses, you're teaching your steady ground. <b>That's the core that lets you go deep with a burnt-out mom without losing yourself. Trust it, build from it, charge for it.</b></p>
+</div>
+`;
+</script>
+<script>
+
+CONTENT.client=`
+<div class="eyebrow2">Your Soulmate Client ✦</div>
+<h2 class="title">Who You're <em>Here to Serve</em> 💛</h2>
+<p class="intro">This is the snapshot. The full portrait lives in your Soulmate Client Mirror Sheet. You described her perfectly in your intake: "The unconventional moms, the outkasts &amp; rebels, the ones that dont quite fit in anywhere else. She is burnt out from doing all the things but she knows in her heart of hearts that this is path she wants to be on." Here she is, homeschooling and running on empty.</p>
+<div class="banner"><p>"I chose this life. I love my kids. So why do I feel like I'm disappearing?"</p></div>
+<h3 class="sec">She Is</h3>
+<ul class="spark">
+<li>A homeschool mom who chose a different path on purpose, and still believes in it.</li>
+<li>A cycle-breaker, parenting differently from how she was raised.</li>
+<li>The odd one out in mainstream mom groups, and too "out there" for the traditional homeschool crowd.</li>
+<li>Curious about Human Design, astrology, the moon, energy. She's already pulled a tarot card or two.</li>
+<li>Often in a single-income household, so every dollar is a decision.</li>
+<li>Deeply loving, and deeply tired.</li>
+<li>Smart and self-taught. She's read the books. She just can't make them work in her house.</li>
+</ul>
+<h3 class="sec">What She's Experiencing Right Now</h3>
+<ul class="spark">
+<li>She wakes up already behind. The day runs her before she's had a thought of her own.</li>
+<li>She's "on" from wake-up to bedtime. Teacher, mom, cook, referee. She never refills.</li>
+<li>She snaps at the kids by 4pm, then lies awake feeling guilty.</li>
+<li>She soaks up everyone's moods and calls it "just being a mom."</li>
+<li>She's exhausted but feels guilty resting, because "I didn't even do anything today."</li>
+</ul>
+<h3 class="sec">What She Actually Wants</h3>
+<ul class="spark">
+<li>To actually enjoy motherhood, not just survive it.</li>
+<li>To understand why some days are so much harder than others.</li>
+<li>To stop yelling, and to handle her triggers with more patience.</li>
+<li>A few minutes in the morning that belong to her.</li>
+<li>A village of moms who get her, where she doesn't have to explain herself.</li>
+</ul>
+<div class="bizbox">
+  <div class="tag">💎 Why She Can't Find This Anywhere Else</div>
+  <p>She can find homeschool curriculum anywhere. She can find generic self-care tips and Human Design charts online. What she can't find is a woman who reads her energy, the day's energy, and her kids' energy together, and then hands her one practical thing to do before lunch.</p>
+  <p><b>You're not an expert talking down to her. You're the mom who ran on empty for years and found the refill.</b> You've tried the MLM, the courses, the routines that didn't stick. She trusts that.</p>
+</div>
+<h3 class="sec">The Change You Provide 🌸</h3>
+<div class="ba">
+  <div class="h b">Before</div><div class="h a">After</div>
+  <div class="c left">Running on empty by 10am.</div><div class="c">Starts the day with a few minutes that fill her up.</div>
+  <div class="c left">Snapping by 4pm and not knowing why.</div><div class="c">Knows when it's the energy of the day, and has a step for it.</div>
+  <div class="c left">Says yes at 8am, regrets it by 10.</div><div class="c">Decides with her own authority, and sticks with it.</div>
+  <div class="c left">Feels like the outcast in every mom group.</div><div class="c">Has a village of Aligned Mamas who get her.</div>
+  <div class="c left">Guilty about resting.</div><div class="c">Nourished, so she can handle her triggers and start healing.</div>
+</div>
+<h3 class="sec">Language She Uses</h3>
+<div class="practice">
+  <div class="tag">💬 Her Exact Words</div>
+  <ul>
+    <li>"I'm so done today."</li><li>"I didn't even do anything today, why am I so tired?"</li><li>"I don't fit in anywhere."</li>
+    <li>"I love my kids, but I need a break."</li><li>"I just want one morning to myself."</li><li>"Why is my kid melting down every single day?"</li>
+    <li>"I feel like I'm failing at this."</li><li>"I'm running on fumes."</li>
+  </ul>
+</div>
+`;
+
+
+CONTENT.wealth=`
+<div class="eyebrow2">Your Wealth Codes ✦</div>
+<h2 class="title">How Your Design <em>Makes Money</em> 💰</h2>
+<p class="intro">Your money isn't built on volume. It's built on devotion, originality and spread. These four wealth codes are the pathways between who you are and consistent income. Tap each to open it.</p>
+<details class="exp" open><summary>🔋 Wealth Code 1, Power Skills <span class="pl">+</span></summary>
+<div class="inner">
+<h5>What This Creates</h5><p>The ability to turn devoted energy into resources. When you love the work, money follows. This is your Gate 14 Sun, the brightest thing in your chart.</p>
+<h5>How It Shows Up</h5><p>Your energy reads. Your audits. The way you can turn "energetic bankruptcy" into a framework a tired mom can actually use.</p>
+<h5>The Wealth Leak</h5><p>You've invested energy and money outward for four years (MLM, readings, programs, bootcamps) and haven't yet sent invoices inward. The energy is flowing out to learning and in to nobody's bill.</p>
+<h5>Wealth Activation</h5><ul><li>Sell one thing, the audit, and stop giving deep readings away for free.</li><li>No new course purchases until your audit has ten buyers.</li><li>Track every dollar that comes in, even $7. Gate 14 grows what it notices.</li></ul>
+<div class="mantra"><div class="tag">Money Mantra</div><div class="txt">"I invest my energy where I'm devoted, and it returns to me multiplied."</div></div>
+</div></details>
+<details class="exp"><summary>🎨 Wealth Code 2, Original Contribution <span class="pl">+</span></summary>
+<div class="inner">
+<h5>What This Creates</h5><p>Frameworks with your fingerprints on them. Gate 8 wants to contribute something new to the group.</p>
+<h5>How It Shows Up</h5><p>Morning by Design. F.L.O.W. The Energy Weather Report. The Running on Empty audit. You don't copy. You create.</p>
+<h5>The Wealth Leak</h5><p>You keep rebuilding your frameworks (ROOT became FLOW) instead of selling them. Each rebuild resets the clock to zero.</p>
+<h5>Wealth Activation</h5><ul><li>Freeze F.L.O.W. as is for six months.</li><li>Let Morning by Design and F.L.O.W. work for free in the village, pointing every mom to the audit.</li><li>Name your daily Energy Weather Report, and make it the heartbeat of the Collective.</li></ul>
+<div class="mantra"><div class="tag">Money Mantra</div><div class="txt">"What I create is valuable, and I'm allowed to sell it."</div></div>
+</div></details>
+<details class="exp"><summary>🤝 Wealth Code 3, The Committed Yes <span class="pl">+</span></summary>
+<div class="inner">
+<h5>What This Creates</h5><p>Perseverance. Gate 29 sees things through. When you commit, you finish, and finishing is where money lives.</p>
+<h5>How It Shows Up</h5><p>Four years of not quitting. A 90-day container. The patience to walk a mom from burnt out to nourished.</p>
+<h5>The Wealth Leak</h5><p>Saying yes to too many things, so none of them reach the finish line. A Skool, a mini course, an audit, a container, a kit, plus three new modalities.</p>
+<h5>Wealth Activation</h5><ul><li>Pick one offer to commit to for 90 days: the Running on Empty audit.</li><li>Check every new yes with your gut before it gets a plan.</li><li>Finish, then celebrate, then start the next.</li></ul>
+<div class="mantra"><div class="tag">Money Mantra</div><div class="txt">"My yes is powerful because I keep it."</div></div>
+</div></details>
+<details class="exp"><summary>🔥 Wealth Code 4, Contagious Feeling <span class="pl">+</span></summary>
+<div class="inner">
+<h5>What This Creates</h5><p>The power to make other women feel what you feel. Gate 30 is desire and feeling, and your cross makes it spread.</p>
+<h5>How It Shows Up</h5><p>Threads posts that get shared. Moms who say "this is exactly me." A Collective where one mom's win lights up the rest.</p>
+<h5>The Wealth Leak</h5><p>Leading with information (gates, cards, planets) before feeling. Moms don't buy information. They buy feeling understood.</p>
+<h5>Wealth Activation</h5><ul><li>Open every post with what she feels right now.</li><li>Share client wins in the Collective weekly. Wins are contagious.</li><li>Post when you're full, rest when you're not. Your energy is the product.</li></ul>
+<div class="mantra"><div class="tag">Money Mantra</div><div class="txt">"My joy is contagious, and it brings my moms to me."</div></div>
+</div></details>
+<div class="bizbox">
+  <div class="tag">💎 How the Four Work Together</div>
+  <p>Devotion fuels the work (Power Skills). The work becomes a product (Original Contribution). You commit to selling it all the way through (The Committed Yes). And the feeling spreads, bringing the next mom in (Contagious Feeling). <b>Each code feeds the next, and the loop only breaks when you start something new before finishing the last.</b></p>
+</div>
+`;
+</script>
+<script>
+
+CONTENT.rhythm=`
+<div class="eyebrow2">Your Ideal Working Rhythm ✦</div>
+<h2 class="title">A Week That <em>Works With You</em> 🌿</h2>
+<p class="intro">In your intake you asked for "guidance on what tasks to focus on, so that when i sit down and wrk what am i actually focusing on." On our call you said it even more simply: "I just need to tick my boxes." And on December 4 you named the real gap: when you don't post, it's because you sit down and don't know where to start. This tab is the fix. A homeschool-friendly week where the deciding is done before you sit down.</p>
+<h3 class="sec">Your Energy, Realistically</h3>
+<p class="body">Your Sacral has plenty of energy for work it loves and almost none for work it doesn't. And your Will is open, so, in your own words, motivation is not something you have consistent energy for. That's design, not failure. So the week can't run on motivation. It runs on structure: decide ahead, batch when the spark is there, respond in short windows.</p>
+<p class="body">Your six open centers soak up a lot. After a deep client call your Solar Plexus is holding her emotions. After 100+ Skool notifications your Head and Ajna are buzzing. Clearing between sessions isn't optional for you. It's how you keep the next call as good as the first.</p>
+<div class="practice">
+  <div class="tag">📅 A Weekly Rhythm Worth Trying</div>
+  <ul>
+    <li><b>Every morning: She Plans top 3, then your daily read.</b> Your brief tells you what moves the needle. Then card, Sun gate, Moon, and one read for Threads and the Collective. Twenty minutes.</li>
+    <li><b>Every day: two 15-minute response windows.</b> Threads replies and your village, mid-morning and after lunch. This is your marketing. Then close the app.</li>
+    <li><b>Saturday: batch session.</b> A week of posts scheduled through She Posts, Pinterest pins pointed at Skool, Instagram queued, the transit guide done. Once a month, this is also when you record the next center masterclass.</li>
+    <li><b>Two client days a week.</b> Audits and container calls, maximum two calls a day, 20 minutes of clearing between them.</li>
+    <li><b>Every evening: write the ONE next thing.</b> Before you close your laptop, one line for tomorrow. Next time you sit down, you don't decide. You just start.</li>
+  </ul>
+</div>
+<div class="bizbox">
+  <div class="tag">📣 A Word on Content and Visibility</div>
+  <p>Your Throat is open, and nothing in your chart connects a motor straight to it. Steady solo broadcasting will always feel like work, and you've told me you don't love being on camera. You're brilliant when asked, though. <b>Threads daily because you enjoy it. Everything else batched on Saturday. No new platforms.</b> Pinterest does the heavy lifting quietly in the background.</p>
+</div>
+<div class="practice stop">
+  <div class="tag">⚠️ Signs You're Working Against Your Design</div>
+  <ul>
+    <li><b>A weekend content burst, then two weeks of silence on Instagram.</b> You're running on motivation. Go back to the Saturday batch.</li>
+    <li><b>You sit down and stare.</b> The next step wasn't decided the night before. Write it down tonight.</li>
+    <li><b>The centers are pulling you away from December's boxes.</b> They have a date. Put the new ideas in the Idea Garden.</li>
+    <li><b>You feel flat and frustrated.</b> Something on your plate was never a Sacral yes. Find it and drop it.</li>
+    <li><b>You feel like giving up after scrolling.</b> That's your open Solar Plexus. Clear it before you believe it.</li>
+  </ul>
+</div>
+`;
+
+
+CONTENT.practices=`
+<div class="eyebrow2">Daily &amp; Weekly Practices ✦</div>
+<h2 class="title">Practices &amp; <em>Rituals</em> 🕯️</h2>
+<p class="intro">These are built for you specifically: a Generator with Sacral authority, a 3/5 profile, a defined Sacral, Spleen and Root, and six open centers that soak up the world. Small practices, each tied to a different part of your chart.</p>
+<div class="tabhint"><span class="ar">✦</span> Six small practices, plus a custom EFT tapping script built for your design</div>
+<div class="pgrid">
+  <div class="pcard"><div class="plabel">Morning · Defined Sacral</div><div class="ptitle">The Battery Check 🔋</div><ul><li>Before your phone, put a hand on your belly.</li><li>Ask: "Do I have energy to invest today?" Listen for "uh-huh."</li><li>Then your Morning by Design ritual. Fill up before anyone else drinks.</li></ul></div>
+  <div class="pcard"><div class="plabel">Decisions · Sacral Authority</div><div class="ptitle">Three Yes or No Questions 🎯</div><ul><li>Write three yes/no questions about today's tasks.</li><li>Ask them out loud and notice the first sound.</li><li>Do the strongest yes first. Skip the no.</li></ul></div>
+  <div class="pcard"><div class="plabel">Energy · Open Solar Plexus</div><div class="ptitle">The 4pm Reset 🌬️</div><ul><li>When the house gets loud, step outside for two minutes.</li><li>Ask: "Is this feeling mine?"</li><li>Three slow breaths and hand it back. Then decide how to respond.</li></ul></div>
+  <div class="pcard"><div class="plabel">Communication · Open Throat</div><div class="ptitle">Respond, Then Record 🎙️</div><ul><li>Answer one mom's question in a group.</li><li>Read your answer back as a voice note.</li><li>That voice note is today's post. Done.</li></ul></div>
+  <div class="pcard"><div class="plabel">Focus · North Node Gate 52</div><div class="ptitle">One Thing Still 🏔️</div><ul><li>Before you close your laptop, write the ONE next thing.</li><li>When you sit down, don't decide. Just start.</li><li>New ideas go in the Idea Garden, never on the list.</li></ul></div>
+  <div class="pcard"><div class="plabel">Evening · 3/5 Profile</div><div class="ptitle">The Lab Notes 🎙️</div><ul><li>Pen and paper don't work for you, so talk it out to Claude instead.</li><li>One thing you tried today, what happened, satisfied or frustrated.</li><li>On Saturday, turn one lab note into a behind-the-scenes post.</li></ul></div>
+</div>
+<h3 class="sec">Your Custom EFT Tapping Script 🦋</h3>
+<div class="eft-intro">
+  <p>EFT (tapping) is a simple way to calm your body by tapping on acupressure points while you say what's true. This script is written for your design: the open Will that tells you to prove you're a real business, the open Solar Plexus that soaks up discouragement, and the Sacral that knows what it wants.</p>
+  <p><b>How to use it:</b> Tap each point gently 5 to 7 times while saying the line. Do the setup three times first, then run the rounds.</p>
+</div>
+<div class="eft-points"><span class="pt">Side of Hand</span><span class="pt">Eyebrow</span><span class="pt">Side of Eye</span><span class="pt">Under Eye</span><span class="pt">Under Nose</span><span class="pt">Chin</span><span class="pt">Collarbone</span><span class="pt">Under Arm</span><span class="pt">Top of Head</span></div>
+<div class="eft-round">The Setup (Karate Chop · say 3 times)</div>
+<div class="eft-setup"><span class="ename">Side of Hand</span><span class="eline">"Even though I've been trying for four years and I feel like I'm posting into the void, and even though part of me wants to give up, I deeply love and accept myself, and I choose to trust my gut again."</span></div>
+<div class="eft-round">Round One: Releasing What Isn't Yours</div>
+<div class="eft-box">
+  <div class="eft-row"><span class="ename">Eyebrow</span><span class="eline">"All this discouragement."</span></div>
+  <div class="eft-row"><span class="ename">Side of Eye</span><span class="eline">"All this pressure to prove I'm a real business."</span></div>
+  <div class="eft-row"><span class="ename">Under Eye</span><span class="eline">"Four years of hoping and waiting."</span></div>
+  <div class="eft-row"><span class="ename">Under Nose</span><span class="eline">"So much of this heaviness isn't even mine."</span></div>
+  <div class="eft-row"><span class="ename">Chin</span><span class="eline">"I picked it up from the feed, the house, the experts."</span></div>
+  <div class="eft-row"><span class="ename">Collarbone</span><span class="eline">"I don't have to carry it anymore."</span></div>
+  <div class="eft-row"><span class="ename">Under Arm</span><span class="eline">"I can thank it and let it go."</span></div>
+  <div class="eft-row"><span class="ename">Top of Head</span><span class="eline">"I'm giving back what was never mine."</span></div>
+</div>
+<div class="eft-round">Round Two: Claiming My Energy and My Worth</div>
+<div class="eft-box">
+  <div class="eft-row"><span class="ename">Eyebrow</span><span class="eline">"I'm a Generator, and my energy is valuable."</span></div>
+  <div class="eft-row"><span class="ename">Side of Eye</span><span class="eline">"I don't have to force it. I get to respond."</span></div>
+  <div class="eft-row"><span class="ename">Under Eye</span><span class="eline">"Every experiment taught me something real."</span></div>
+  <div class="eft-row"><span class="ename">Under Nose</span><span class="eline">"I know what running on empty feels like, and I know the refill."</span></div>
+  <div class="eft-row"><span class="ename">Chin</span><span class="eline">"The moms I'm here for are already looking for me."</span></div>
+  <div class="eft-row"><span class="ename">Collarbone</span><span class="eline">"I'm allowed to charge for what I know."</span></div>
+  <div class="eft-row"><span class="ename">Under Arm</span><span class="eline">"I'm ready to say I made $100 today."</span></div>
+  <div class="eft-row"><span class="ename">Top of Head</span><span class="eline">"I trust my gut. I'm full, and it spreads."</span></div>
+</div>
+<div class="eft-intro">
+  <p><b>Closing:</b> Take a deep breath and put a hand on your belly. Ask your Sacral: "Do I feel lighter?" Your gut answers right now, in this moment, so trust whatever comes. If you hear an "uh-huh," you're done. If you hear an "unh-unh," run Round Two once more. Your Sacral is honest, and it'll tell you when it's clear. ✨</p>
+</div>
+`;
+
+
+CONTENT.message=`
+<div class="eyebrow2">Your Magnetic Messaging ✦</div>
+<h2 class="title">How You <em>Magnetize Clients</em> 🧲</h2>
+<p class="intro">Your messaging has one job: make a tired homeschool mom feel named before she's said a word. The outcast mom, running on empty, still believing in the path she chose. When she reads your post, she should think, "How does she know?"</p>
+<div class="banner"><p>"Homeschool mom running on empty? It's not you, it's your energy." You loved that bio. Keep it. It does the whole job in ten words. 💬</p></div>
+<p class="body">You told me your free tier is your website, your social media and your email, so your messaging lives in a few places: your Threads bio and pinned F.L.O.W. post, your Pinterest pins, your Skool About page and classroom descriptions, your Substack, and your batched Instagram (@the.alignedmama). The shift you need isn't a rewrite. It's swapping your big, polished phrases for the plain words a tired mom actually uses.</p>
+<h3 class="sec">Your Voice</h3>
+<p class="body">Your real voice is honest, funny and a little bit rebellious. You wrote "I plan the shit out of my week" and "posting into the void" and "my brain scrambled." That's gold. That's how your mom talks. When you asked Gemini to polish your pivot email, you apologized for "the robotics," and you were right. Your polished voice sounds like everyone else. Your messy voice sounds like her best friend. Write like you talk on Voxer.</p>
+<h3 class="sec">What Makes You Different</h3>
+<p class="body">You read three energies at once: hers, the day's, and her kids'. Then you give her one practical thing to do before lunch. Nobody else in the homeschool world does that. Lead with the change (she stops snapping at 4pm), not the tools (Human Design, transits, tarot). The tools are how. The change is why she buys.</p>
+<h3 class="sec">The Micro-Specific Advantage 🎯</h3>
+<p class="body">Here are phrases you've actually used in your intake and emails, next to sharper, truer versions she'll recognize instantly.</p>
+<div class="swap">
+  <div class="h i">Instead Of</div><div class="h s">Say This Instead</div>
+  <div class="c left">"Intuitive &amp; Energetics Guide for Moms"</div><div class="c say">"Human Design Guide for homeschool moms running on empty"</div>
+  <div class="c left">"Taking mothers from energy bankruptcy into sovereign vitality"</div><div class="c say">"From snapping at 4pm to actually enjoying your kids again"</div>
+  <div class="c left">"Conscious parenting insights through the lens of Human Design"</div><div class="c say">"Why your kid melts down every Tuesday, and what to do about it"</div>
+  <div class="c left">"Audit, protect, and invest your Sacral energy like high-value currency"</div><div class="c say">"Find the 3 places your energy leaks every day, and plug one"</div>
+  <div class="c left">"Mom Coach"</div><div class="c say">"The energy friend for moms who don't fit in anywhere else"</div>
+</div>
+<div class="practice stop">
+  <div class="tag">⛔ What to STOP Saying</div>
+  <ul>
+    <li><b>"Sovereign vitality" and "intentional daily devotion."</b> Beautiful, but a tired mom scrolls past. She doesn't feel sovereign. She feels done.</li>
+    <li><b>Gate numbers and Gene Keys in the first line.</b> Information first loses her. Feeling first keeps her.</li>
+    <li><b>"Mom Coach."</b> You named it yourself: vague and saturated.</li>
+    <li><b>Apologies for selling.</b> No "sorry for the promo." Your offers help her. Say so plainly.</li>
+  </ul>
+</div>
+<h3 class="sec">What to START Saying, By Open Center</h3>
+<div class="cardgrid">
+  <div class="minicard"><div class="ix">😢 From Your Open Solar Plexus</div><div class="ds">"You're carrying everyone's mood. Put some down." · "That 4pm snap isn't all yours."</div></div>
+  <div class="minicard"><div class="ix">💪 From Your Open Will</div><div class="ds">"You're not lazy. You're running on empty." · "You don't have to earn your rest."</div></div>
+  <div class="minicard"><div class="ix">🧭 From Your Open G</div><div class="ds">"For the moms who don't fit anywhere else." · "You're not lost. You're buried."</div></div>
+  <div class="minicard"><div class="ix">🌀 From Your Open Head</div><div class="ds">"If your thoughts are racing today, this is why." · "Pick one thing. Just one."</div></div>
+  <div class="minicard"><div class="ix">🧠 From Your Open Ajna</div><div class="ds">"Said yes at 8am, regret it by 10? Read this." · "You don't need another book."</div></div>
+  <div class="minicard"><div class="ix">🗣️ From Your Open Throat</div><div class="ds">"Here are the words for how tired you are." · "You don't have to explain yourself here."</div></div>
+</div>
+<h3 class="sec">Content Themes That Convert</h3>
+<ul class="spark">
+<li><b>Today's Energy for Moms.</b> Your daily read, in plain words. The heartbeat of everything.</li>
+<li><b>Why Your Kids Are Off Today.</b> Transits plus kid behavior. Moms share this one with friends.</li>
+<li><b>Running on Empty.</b> The signs, the leaks, the refill. Leads straight to your audit.</li>
+<li><b>The Outcast Mom.</b> For the women who don't fit in. Builds belonging and fills the Collective.</li>
+<li><b>What I Tried.</b> Your 3rd line lab notes. Start with your journaling story: you can't journal on paper, so you talk it out with Claude. Four years of honest experiments make moms trust you.</li>
+<li><b>This Month's Center.</b> From January, a few posts a month on the center you're teaching. Each one ends with the 24-hour free window to the masterclass.</li>
+</ul>
+<h3 class="sec">Your Content Formula</h3>
+<p class="body">Four moves. The labels are what each line does. The examples are in your voice.</p>
+<div class="formula">
+  <div class="step"><span class="lab">HOOK · name her moment</span><div class="ex">"Snapped at the kids before 10am? Me too, babe."</div></div>
+  <div class="step"><span class="lab">AGITATE · show you get it</span><div class="ex">"And now you're feeling like the worst mom alive, and the day's barely started."</div></div>
+  <div class="step"><span class="lab">REFRAME · give her the why</span><div class="ex">"Today's Moon is heavy on emotions, and if you've got an open Solar Plexus, you're feeling everyone's stuff at double volume. It's not all you."</div></div>
+  <div class="step"><span class="lab">INVITATION · one step, one link</span><div class="ex">"Step outside for two minutes and ask, 'Is this mine?' Want this every morning? The daily energy read lives free in The Aligned Mama Collective. Start with F.L.O.W., link in bio."</div></div>
+</div>
+`;
+</script>
+<script>
+
+CONTENT.offers=`
+<div class="eyebrow2">Your Audit Offer ✦</div>
+<h2 class="title">One Offer, <em>One Front Door</em> 🚪</h2>
+<p class="intro">Here's the simplest business you could possibly run, Yolanda, and it's the one you already built. One paid offer at the front: your Running on Empty audit. Every mom who wants your eyes on her life comes through it. Then she picks one of three doors. No menu of little products, no "which one is right for me?" One answer: book the audit. 🙌</p>
+<div class="banner"><p>"One offer means one call to action in every post. That's not a limitation. For a Generator with an open Head, that's freedom."</p></div>
+<details class="exp" open><summary>🪫 Running on Empty: The Self-Care by Design Audit · from $111 <span class="pl">+</span></summary>
+<div class="inner">
+  <h5>What It Is</h5><p>A 60-minute Human Design reading plus self-care audit for homeschool moms running on empty. The whole booking path is already live: your Canva landing page, PayPal, your Google Form intake, and Cal.com.</p>
+  <h5>What She Gets</h5><ul>
+    <li>Her three biggest energy leaks, found from her intake and her chart.</li>
+    <li>She picks the one to fix first, and you give her three steps: Restore energy, Honor needs, Build a nourishment practice.</li>
+    <li><b>Her own personal blueprint</b>, delivered through your Running on Empty audit portal: her design in plain words, her leaks, her plan, and what to do when she hits empty. A page she keeps and comes back to on every hard day.</li>
+    <li>A clear next step: the container, Premium, or VIP.</li>
+  </ul>
+  <div class="priceblock"><span class="plab">💎 Pricing</span><span class="pamt">$111 &rarr; $155 &rarr; $222</span><span class="pnote">$111 founding price for your first 10 moms, then $155, then $222 once you have reviews. The fee is credited toward the container if she joins within 14 days.</span></div>
+  <h5>Why It Works</h5><p>It's your Gate 14 in action: an energy audit for a woman in energy bankruptcy. It uses your Sacral in one live, lit-up hour, and the blueprint does the remembering for her after the call. Every audit is also market research. After ten of them, you'll know exactly what your moms need next.</p>
+  <h5>Why It's Worth Far More Than $111</h5><p>She's spent more than that on planners and parenting books that were written for someone else. This is the first time anyone has explained her to herself, as a mom, and handed her a plan built for her design. One calm week is worth more than $111.</p>
+  <div class="feel">"You're not lazy and you're not failing. You're running on empty. In one hour, we'll find exactly where your energy is leaking, and you'll leave with your own blueprint for what to do first."</div>
+</div></details>
+<h3 class="sec">What Happened to the Other Ideas?</h3>
+<p class="body">Your frameworks still matter. They just don't need price tags right now. Morning by Design and F.L.O.W. live free in your village, where they do their real job: giving a tired mom a win in her first week so she trusts you enough to book the audit. Your daily read stays free on Threads. Everything points to one place.</p>
+<div class="bizbox">
+  <div class="tag">🔗 How This Fits the Bigger Picture</div>
+  <p>Free village warms her up. The audit is the one paid front door. Then she chooses: the container if she wants to go deep, Premium if she wants to keep learning her centers, or VIP if she wants you close every month. <b>Every post, pin and reply has one call to action: book the audit.</b></p>
+</div>
+`;
+
+
+CONTENT.programs=`
+<div class="eyebrow2">After the Audit ✦</div>
+<h2 class="title">Three Doors <em>Out of the Audit</em> 🗝️</h2>
+<p class="intro">Every audit ends with one simple question: "Where do you want to go from here?" She picks a door. You don't have to sell three things. You just have to describe three options and let her choose. Tap each to open it.</p>
+<details class="exp" open><summary>🌿 Door One · Self-Care by Design, the 90-Day Container <span class="pl">+</span></summary>
+<div class="inner">
+<h5>Who It's For</h5><p>The mom who heard her three leaks and wants you beside her while she fixes them. She wants depth.</p>
+<h5>Structure</h5><ul><li>Month 1, Morning Routine: Morning by Design, built for her type.</li><li>Month 2, Strategy &amp; Authority: how she decides, and how she stops regretting.</li><li>Month 3, Planetary Self-Care: her needs, mapped to the days and the transits.</li><li>Weekly 30-45 minute calls, Voxer support Monday to Friday.</li></ul>
+<h5>Why This Works</h5><p>This is the "handful of one-to-one clients where we go deep" from your intake. Ninety days gives a 3rd line time to experiment with each mom, and your committed yes (Gate 29) shines in a longer container. Her audit blueprint becomes the map you work from together.</p>
+<div class="priceblock"><span class="plab">💎 Suggested Pricing</span><span class="pamt">$297 &rarr; $497</span><span class="pnote">My suggestion, since your container price is still open. $297 (or three payments of $99) for your first five clients, then raise it. Her audit fee is credited.</span></div>
+<div class="feel">"Ninety days to go from burnt out to nourished. One step a month, built for your design, with me in your pocket the whole way."</div>
+</div></details>
+<details class="exp"><summary>🔥 Door Two · Premium, The Centers Journey <span class="pl">+</span></summary>
+<div class="inner">
+<h5>Who It's For</h5><p>The mom who loved what she learned and wants to keep going at her own pace, without one-to-one support.</p>
+<h5>Structure</h5><ul><li>One pre-recorded center masterclass a month, starting January.</li><li>The full library, kept forever.</li><li>A monthly questions thread, answered in one sitting.</li></ul>
+<h5>Why This Works</h5><p>It's the lowest-effort door for both of you. She keeps learning her design; you record once and it serves every member. The full details are in the Your Community tab.</p>
+<div class="priceblock"><span class="plab">💎 Suggested Pricing</span><span class="pamt">$17 founding &rarr; $33 / month</span><span class="pnote">Founding price for January joiners, locked while they stay.</span></div>
+<div class="feel">"Every month, one more piece of you explained. Learn your centers at your own pace, with a village of moms learning theirs."</div>
+</div></details>
+<details class="exp"><summary>💎 Door Three · VIP, Closer to You <span class="pl">+</span></summary>
+<div class="inner">
+<h5>Who It's For</h5><p>The mom who wants you in her corner every month, ongoing, without the full weekly container. Often she's finished her 90 days and doesn't want to let go of you yet.</p>
+<h5>Structure</h5><ul><li>Everything in Premium.</li><li>One 30-minute one-to-one call a month, with her blueprint updated each time.</li><li>A monthly energy forecast for her own chart.</li><li>From 2027, your own branded AI coach, trained on your method, like Aura, for support between calls.</li></ul>
+<h5>Why This Works</h5><p>It keeps your best moms close and paying monthly, with a fixed, small amount of your time. And the AI coach gives them you, between calls, without draining your Throat. It never gives more than the container, so the container stays the deepest option.</p>
+<div class="priceblock"><span class="plab">💎 Suggested Pricing</span><span class="pamt">$111 / month</span><span class="pnote">My suggestion. Open it as soon as your first audit or container mom asks to stay close. Cap it at 10 spots to start.</span></div>
+<div class="feel">"Your design, your month, with me checking in. Stay close, keep growing, and never feel like you're doing this alone again."</div>
+</div></details>
+<div class="bizbox">
+  <div class="tag">🧭 How She Chooses</div>
+  <p>At the end of every audit, describe the three doors in one sentence each, then ask her which one feels right. Let her gut answer. <b>You never have to push. You just open the doors and let her walk through.</b></p>
+</div>
+`;
+</script>
+<script>
+
+
+CONTENT.community=`
+<div class="eyebrow2">Your Community ✦</div>
+<h2 class="title">The <em>Aligned Mama Collective</em> 🎉</h2>
+<p class="intro">This is the heart of everything, and you already know it. On our November call you said: "I just want Skool. I just want to have, like, 500 moms in there, and just, every day, just go in there and just do what I need to do." That's not a side dream. It's your Generator business, described perfectly. So let's make the village pay you without eating your week.</p>
+<p class="body">You also told me your free tier is your social media, your website and your email, all in one. I love that, and it's exactly right. Threads and Pinterest point at the village, the village warms her up, and the paid tiers give her somewhere to go next. You chose Free, then Premium, then VIP, and you chose freemium over a 7-day trial because it feels more genuinely helpful. Your Sacral called it. 💛</p>
+<div class="bizbox">
+  <div class="tag">⚠ The Honest Part</div>
+  <p>You homeschool, your Throat is open, you don't love being on camera, and you told me 100+ notifications a day felt "very overwhelming." So nothing paid in here can depend on you being live every day. Premium is pre-recorded, one center a month. Your daily read and coffee chat stay free, because your Sacral loves them and they're your marketing.</p>
+  <p>The rule: two short response windows a day, then you close the app. If you find yourself in there for hours answering messages, something's gone wrong.</p>
+</div>
+<h3 class="sec">The Three Rooms of the Village 🏡</h3>
+<details class="exp" open><summary>🌱 Free, the Collective <span class="meta">your website, your socials, your email</span> <span class="pl">+</span></summary>
+<div class="inner">
+  <p>The front door. A mom who found you on Threads an hour ago walks in and immediately feels at home.</p>
+  <h5>What She Gets</h5>
+  <ul>
+    <li><b>F.L.O.W., your Start Here mini course.</b> Her first taste of designing her day.</li>
+    <li>Your daily energy read and the Cosmic Weather Report.</li>
+    <li>The weekly transit guide and the coffee chat.</li>
+    <li>The Flow Vault, with one new thing released each month so the village always feels alive.</li>
+    <li>Each new center masterclass, free for its first 24 hours.</li>
+  </ul>
+  <h5>What It Costs You</h5>
+  <p>Your daily read (about 20 minutes, and you'd do it anyway) plus one weekly transit guide, batched on Saturdays.</p>
+  <h5>Why It Works for Her</h5>
+  <p>A single-income homeschool family can say yes to free without a second thought. And F.L.O.W. gives her a real win in her first week, which is what makes her stay.</p>
+</div></details>
+<details class="exp"><summary>🔥 Premium, The Centers Journey <span class="meta">where the recurring money lives</span> <span class="pl">+</span></summary>
+<div class="inner">
+  <p>Your nine-month centers masterclass series, launching in January. One center a month, pre-recorded. This idea got a full-body yes from you in October and came back as a yes in November. It's not a shiny object. It has a date.</p>
+  <h5>What She Gets</h5>
+  <ul>
+    <li>Everything in Free</li>
+    <li><b>One center masterclass a month: what it is, what it feels like open or defined, what it means for her as a mom, and what it means for her kids.</b></li>
+    <li>The full masterclass library, kept forever, so joining in month five costs her nothing.</li>
+    <li>A monthly questions thread, answered in one sitting.</li>
+    <li>One tapping script or worksheet per center.</li>
+  </ul>
+  <h5>What It Costs You</h5>
+  <p>About 4 hours a month: one masterclass recorded on a batch Saturday, one hour answering the questions thread. It doesn't change whether 10 moms join or 100.</p>
+  <h5>Why It Works for Her</h5>
+  <p>The 24-hour free window lets her taste it before she pays. And a mom who just learned why she absorbs her kids' meltdowns will want next month's center too. That's built-in retention.</p>
+  <div class="priceblock"><span class="plab">Premium Tier</span><span class="pamt">$17 founding &rarr; $33 / month</span><span class="pnote">Founding price for January joiners, locked while they stay. $33 once the first three centers are in the library.</span></div>
+</div></details>
+<details class="exp"><summary>💎 VIP, closer to you <span class="meta">open it when your first audit mom wants to stay close</span> <span class="pl">+</span></summary>
+<div class="inner">
+  <p>Everything in Premium, plus one 30-minute call a month with you and her blueprint updated each time. Suggested at $111 a month, capped at 10 spots to start. Full details are in the After the Audit tab.</p>
+  <p>On our call you got excited about building your own branded AI coach, like Aura, for your VIP moms. That's the January add-on. VIP can open before it's ready, and it never gives more than the container.</p>
+</div></details>
+<h3 class="sec">What This Actually Earns 📈</h3>
+<p class="body">The point of Premium is that it grows without costing you another hour. Here's a realistic first year, then the grown one.</p>
+<div class="rev">
+  <div class="rt">Year One · spring 2027</div>
+  <div class="line"><span>30 founding Premium members at $17</span><span>$510</span></div>
+  <div class="line"><span>Free members</span><span>your audience, not your income</span></div>
+  <div class="total">&asymp; $510 / month recurring (about 4 hours of your time)</div>
+</div>
+<div class="rev">
+  <div class="rt">Grown · after a year of Threads and Pinterest feeding it</div>
+  <div class="line"><span>30 founding members at $17</span><span>$510</span></div>
+  <div class="line"><span>70 Premium members at $33</span><span>$2,310</span></div>
+  <div class="total">&asymp; $2,820 / month recurring (the same 4 hours)</div>
+</div>
+<p class="body">Look at those two boxes. <b>The hours didn't change.</b> That's the whole argument for this model. And notice it doesn't need 500 moms paying. It needs 500 moms in the village and around 100 who want to go deeper.</p>
+<p class="body">You noticed it yourself on our call: a 400-member community where the same 10 people talk isn't the goal. A village where moms actually show up is. That's what your daily read builds.</p>
+<h3 class="sec">How the Ladder Actually Works 🪜</h3>
+<ul class="spark">
+<li><b>She finds you</b> on Threads (your pinned F.L.O.W. post) or a Pinterest pin, and walks straight into the free village.</li>
+<li><b>She does F.L.O.W.</b> and reads your daily energy. She starts to feel understood.</li>
+<li><b>She catches a center masterclass in its free 24 hours</b>, sees herself in it, and joins Premium at the founding price.</li>
+<li><b>She lives with your voice for two or three months.</b> This is where the money is. She isn't ready yet, she's warming up.</li>
+<li><b>She books the Running on Empty audit</b>, because now she wants you looking at her life.</li>
+<li><b>She walks through one of three doors:</b> the 90-day container, Premium, or VIP. By now it isn't a leap. It's the obvious next thing.</li>
+</ul>
+<p class="body">Let it be slow. A free member in January might be a container client in June. 🐢</p>
+<div class="practice">
+  <div class="tag">📅 Running It Without Losing Your Week</div>
+  <ul>
+    <li><b>Record each center masterclass on a batch Saturday</b>, a month ahead. December's job is January's center.</li>
+    <li><b>Release one new thing a month.</b> Hide the unfinished classrooms until they're ready. A steady drip keeps the village fresh.</li>
+    <li><b>Say your response hours out loud in the welcome message and never break them.</b> Your open Will wants to prove you're always there. You don't have to.</li>
+    <li><b>New feature ideas go to the Idea Garden.</b> Your open Head will love every one. They wait for She Plans to say when.</li>
+  </ul>
+</div>
+<div class="bizbox">
+  <div class="tag">🌱 Start Here</div>
+  <p>Promote the free village now, the way it is. Don't wait for it to be perfect. Open <b>Premium in January with one center</b>, at the founding price. Open VIP the moment your first audit mom wants to stay close.</p>
+  <p><b>Building all three rooms at once is the fastest way to end up with none.</b></p>
+</div>
+<div class="bizbox">
+  <div class="tag">🔗 How This Fits Your Other Offers</div>
+  <p>The Centers Journey replaces the idea of a separate group program, so nothing collides. Your one-to-one work is the audit, the container and VIP.</p>
+  <p>Premium members get $20 off the audit, which turns your best students into your next clients.</p>
+</div>
+`;
+
+
+CONTENT.funnel=`
+<div class="eyebrow2">Your Simple Funnel Structure ✦</div>
+<h2 class="title">Two Doors, <em>Two Audiences</em> 🚪</h2>
+<p class="intro">You need two funnels, because you have two audiences. The first is the mom herself. The second is the woman who gathers moms: another Skool community owner, a promo group host, a homeschool co-op leader or podcast host. They feed each other, and together they're your whole marketing plan. And notice: both of them end in your village, because your free tier is your website.</p>
+<h3 class="sec">Funnel One · The Homeschool Mom Running on Empty 👩‍👧</h3>
+<div class="funnel">
+  <div class="fstep"><div class="l">1 · She finds your daily read on Threads, or a Pinterest pin</div><div class="d">Threads is where you already get likes, comments and shares. Pinterest is search, so pins keep working for months. Both link straight to Skool, no Substack detour.</div></div>
+  <div class="fstep"><div class="l">2 · Your pinned F.L.O.W. post</div><div class="d">One doorway, always on top. She doesn't have to wonder where to start.</div></div>
+  <div class="fstep"><div class="l">3 · The free village and F.L.O.W.</div><div class="d">Her first win, in her first week. This is where she decides you get her.</div></div>
+  <div class="fstep"><div class="l">4 · A center masterclass, free for 24 hours</div><div class="d">She tastes Premium before paying. The moment she sees her own open center explained, she wants the rest.</div></div>
+  <div class="fstep"><div class="l">5 · Premium, at the founding price</div><div class="d">Her first purchase. Once she's paid you anything, every next step is easier. Let it be slow.</div></div>
+  <div class="fstep"><div class="l">6 · The Running on Empty audit</div><div class="d">Your strongest conversion tool, already built: landing page, PayPal, Google Form, Cal.com. One live hour with your Sacral fully lit.</div></div>
+  <div class="fstep"><div class="l">7 · She picks her door: the container, Premium, or VIP</div><div class="d">She has her own blueprint in hand and knows you. You describe three options and let her gut choose. No pushing.</div></div>
+</div>
+<h3 class="sec">Funnel Two · The Woman Who Gathers Moms 🤝</h3>
+<div class="funnel">
+  <div class="fstep"><div class="l">1 · She sees you helping in her space</div><div class="d">A promo group, another mom or Human Design community on Skool, a co-op. You're a 5th line. Strangers project "expert" onto you after one great reply.</div></div>
+  <div class="fstep"><div class="l">2 · Your one-page "Invite Yolanda" sheet</div><div class="d">This doesn't exist yet, and it's the biggest hole in your business. One page: who you are, three talk titles (like "Why You Snap at 4pm" or "The Center That Soaks Up Your Kids' Moods"), and how to book you.</div></div>
+  <div class="fstep"><div class="l">3 · A 15-minute fit chat</div><div class="d">Ask your gut on the call. Uh-huh means yes. If you can't hear it, say "Let me check my calendar" and decide after.</div></div>
+  <div class="fstep"><div class="l">4 · You teach one free center masterclass for her community</div><div class="d">You're recording them anyway. Teaching one live to someone else's room is the most efficient hour you'll spend all month.</div></div>
+  <div class="fstep"><div class="l">5 · The room walks into your village</div><div class="d">Last slide: a QR code to F.L.O.W. in the Collective. Every mom in the room becomes a free member.</div></div>
+  <div class="fstep"><div class="l">6 · Ask for one introduction before you leave</div><div class="d">"Do you know another community host who'd love this?" Your 5th line reputation travels further through people than posts.</div></div>
+</div>
+<div class="bizbox">
+  <div class="tag">🔗 How the Two Funnels Connect</div>
+  <p>Funnel Two fills your village fifty moms at a time. Funnel One gives you the wins and stories that make Funnel Two easy to say yes to. Over time they become one machine, powered by the thing you're best at: answering moms' questions out loud.</p>
+  <p>What's deliberately NOT in either funnel: Facebook, daily Instagram (batch only), YouTube (you said it yourself, it's "a lot more effort"), anything on camera every day, cold DMs, and Skool's Growth Boost. Those are the things that leave you posting into the void.</p>
+</div>
+`;
+
+CONTENT.money=`
+<div class="eyebrow2">Path to $5K Months ✦</div>
+<h2 class="title">The Numbers, <em>Your Way</em> 📈</h2>
+<p class="intro">In your intake you said you want to "actually say: Hey I made a $100 today," and on our call you said it plainly: December 2027 is not an option. So let's start with the first $100 day, then your first $1,000 month, and build from there. No giant audience, no daily posting into silence. Three realistic models, built from one audit and the three doors after it.</p>
+<p class="body">These figures are models, not promises. They're built from your real offers and prices, and your gut decides which ones you actually run. Every model fits inside a homeschool mom's week.</p>
+<div class="rev">
+  <div class="rt">Model One · The First Wins (early 2027)</div>
+  <div class="line"><span>6 Running on Empty audits at $111</span><span>$666</span></div>
+  <div class="line"><span>2 new 90-day containers at $297</span><span>$594</span></div>
+  <div class="line"><span>2 VIP moms at $111</span><span>$222</span></div>
+  <div class="total">≈ $1,482 / month (about 11 client hours)</div>
+</div>
+<div class="rev">
+  <div class="rt">Model Two · Premium Kicks In (mid 2027)</div>
+  <div class="line"><span>30 founding Premium members at $17</span><span>$510</span></div>
+  <div class="line"><span>8 audits at $111</span><span>$888</span></div>
+  <div class="line"><span>3 new 90-day containers at $297</span><span>$891</span></div>
+  <div class="line"><span>4 VIP moms at $111</span><span>$444</span></div>
+  <div class="total">≈ $2,733 / month (about 15 client hours)</div>
+</div>
+<div class="rev">
+  <div class="rt">Model Three · The Grown Month (2028)</div>
+  <div class="line"><span>30 founding at $17 + 70 Premium at $33</span><span>$2,820</span></div>
+  <div class="line"><span>8 audits at $222</span><span>$1,776</span></div>
+  <div class="line"><span>2 new 90-day containers at $497</span><span>$994</span></div>
+  <div class="line"><span>8 VIP moms at $111</span><span>$888</span></div>
+  <div class="total">≈ $6,478 / month (about 18 client hours, a handful of deep clients)</div>
+</div>
+<h3 class="sec">The Path, Step by Step</h3>
+<ul class="spark">
+  <li><b>December, content month.</b> Finish the village (symbols, descriptions, unfinished rooms hidden). Pin F.L.O.W. on Threads. Point every pin at Skool. Bank a week of posts. Record the first center masterclass. And promote the free village now, not when it's perfect.</li>
+  <li><b>January, launch month and your first $100 day.</b> The first center goes live, free for 24 hours, then Premium opens at $17. Offer the audit to five moms you've already talked to. Book one. That's your $100 day.</li>
+  <li><b>February to March, your first $1,000 month.</b> Second and third centers released. Three audits a month, each one walking through a door: container, Premium or VIP. Open VIP as soon as a mom asks to stay close. Write your "Invite Yolanda" sheet and pitch two community hosts.</li>
+  <li><b>April to June, grow the middle.</b> Premium moves to $33 for new members. Audit price moves to $155 after ten buyers, and to $222 once you have reviews to show. VIP fills its first 10 spots. Target: $2,000 to $2,500.</li>
+  <li><b>Second half of 2027, let it compound.</b> One guest masterclass in someone else's community each month. Container price raised. Heading for $5K months in 2028.</li>
+</ul>
+<div class="bizbox">
+  <div class="tag">📉📈 An Honest Note on the Shape of Growth</div>
+  <p>It won't be a straight line. Some months will jump and some will sit still, especially around school holidays and family birthdays. A 3rd line learns through the bumps, and a Generator's money builds slowly, then suddenly. <b>The only number that matters in January is the first $100. Everything else grows from the woman who earned it.</b></p>
+</div>
+`;
+</script>
+<script>
+
+CONTENT.niche=`
+<div class="eyebrow2">Your Possible Niche ✦</div>
+<h2 class="title">Naming What You <em>Actually Do</em> 🎯</h2>
+<p class="intro">A niche is a signal, not a cage. Yours has been moving all year: Mom Coach, then Intuitive and Energetics Guide, then Human Design Guide for Homeschool Moms. That's your open G and your 3rd line experimenting. Here are a few framings to feel into, and let your gut pick.</p>
+<div class="duo">
+  <div class="bigcard">
+    <h3>Option A · The Energy Guide for Homeschool Moms</h3>
+    <p>You're the Human Design guide for homeschool moms running on empty. You help her understand her energy, her decisions, and why some days are so much harder.</p>
+    <p>Why it works: it's specific, it's the title you've been testing since October, and "homeschool" instantly tells her it's for her. Pairs with the audit and the Collective.</p>
+  </div>
+  <div class="bigcard">
+    <h3>Option B · The Outcast Mom's Energy Guide</h3>
+    <p>You're the guide for moms who don't fit anywhere else: the rebels, the cycle-breakers, the "too much" moms. Homeschooling is often part of her story, but the core is not belonging.</p>
+    <p>Why it works: it's your intake word for word, and it speaks to your 5th line's heretic streak. It reaches moms outside homeschooling too.</p>
+  </div>
+</div>
+<p class="body">Option C is the blend: homeschool as the headline, outcast as the heart. "For the homeschool moms who don't fit in anywhere else, and are running on empty." Read all three out loud and notice which one gets the "uh-huh."</p>
+<h3 class="sec">Two Niche Statements to Try On</h3>
+<div class="feel">"I help homeschool moms running on empty understand their energy, so they can stop snapping at 4pm and actually enjoy their kids again."</div>
+<div class="feel">"I'm the Human Design guide for the outcast moms, the rebels and cycle-breakers who chose a different path and are exhausted from carrying it alone."</div>
+<h3 class="sec">Who You Serve Now vs Who It's Built For</h3>
+<div class="ba">
+  <div class="h b">Who You Serve Now</div><div class="h a">Who It's Truly Built For</div>
+  <div class="c left">Moms who might be into Human Design.</div><div class="c">Homeschool moms running on empty, who already chose a different path.</div>
+  <div class="c left">Anyone interested in conscious parenting.</div><div class="c">Cycle-breakers who snap at their kids and hate that they do.</div>
+  <div class="c left">Followers who like your daily read.</div><div class="c">Moms who need one practical step before lunch.</div>
+  <div class="c left">"Moms" in general.</div><div class="c">The outcasts and rebels who don't fit anywhere else.</div>
+</div>
+<div class="bizbox">
+  <div class="tag">💡 A Note on Choosing</div>
+  <p>You don't have to pick forever. You just have to pick for 12 months. Ask your Sacral each option as a yes/no question, out loud, and take the first answer. <b>Then hold it, even when your open G wants to rename everything in March.</b> Once it lands, we can build out your full niche document.</p>
+</div>
+`;
+
+
+CONTENT.ai=`
+<div class="eyebrow2">How to Use Your Blueprint with AI ✦</div>
+<h2 class="title">Your AI <em>Co-Pilot</em> 🤖</h2>
+<p class="intro">AI is made for your design, Yolanda. Your open Throat finds blank-page writing exhausting, and your Sacral loves responding. With Claude, you never start from a blank page again. You hand it your rough voice note or a mom's question, and it hands you a draft to respond to. Your full setup is in your Claude AI Guide. You already have Aura for promotion coaching and She Plans for your daily top 3. This instruction is the third piece: it makes every writing chat sound like you. Paste it in once.</p>
+<div class="prompt">
+  <div class="ptext" id="aiPrompt">You are helping me with my business, The Aligned Mama. Here's who I am so everything you help me with fits me.
+
+My name is Yolanda Linton. I am a Human Design guide for homeschool moms running on empty. I also read the daily energy using astrology, tarot, Gene Keys and transits. I work with homeschool moms, especially the outcasts, rebels and cycle-breakers who don't fit in anywhere else. She's burnt out from doing all the things, but she knows in her heart this is the path she wants to be on. I take her from burnt out to nourished, so she can handle her triggers and start healing. My community is The Aligned Mama Collective on Skool.
+
+My Human Design: Generator, 3/5 profile, Sacral Authority. Right Angle Cross of Contagion (14/8 | 29/30). Defined centers: Sacral, Spleen, Root. Open centers: Head, Ajna, Throat, G, Will, Solar Plexus. My Throat is open, so I write best by responding to something, not from a blank page.
+
+My community is free first: The Aligned Mama Collective holds F.L.O.W. (my Start Here mini course), my daily energy read, the Cosmic Weather Report, the Transit Guide and the Flow Vault. Premium is my nine-month center masterclass series, one center a month, pre-recorded, starting January 2027, each free for 24 hours before it moves to Premium. VIP comes later.
+
+My offers: Running on Empty: The Self-Care by Design Audit ($111 founding price, includes her own personal blueprint), and it leads to three doors: the 90-day Self-Care by Design container, Premium in my Collective, or VIP (a monthly 1:1 call plus Premium). The audit is my one paid front door, so every post has one call to action: book the audit. Morning by Design and F.L.O.W. are free in my village.
+
+My platforms: Threads is my main one and I post there daily. Pinterest pins link straight to my Skool. Instagram is batched on Saturdays only. No YouTube, no Facebook. I don't love being on camera. My undefined Will means I don't run on motivation, so help me decide ahead and keep me to one thing at a time.
+
+My voice is honest, warm, funny and a little rebellious, like a mom friend on a voice note. Keep everything simple, fun, witty, and playful, like a warm friend talking, with tasteful emojis. When you write for me: no em dashes, American spelling, no coaching jargon, no "transformation" buzzwords, nothing that sounds AI-generated. Write the way I speak, to a human. Reference my actual business, my offers, and my real clients so it feels like you truly know me. Lead with the specific change my work creates, not the names of my modalities. Lead with what she feels before any gate, card or planet. When something could apply to any mom coach, make it more specific to me and my client.</div>
+  <button id="copyBtn">Copy Instruction ✦</button>
+</div>
+<div class="practice">
+  <div class="tag">✨ Ways to Use It</div>
+  <ul>
+    <li><b>Content.</b> Paste a mom's question from Threads or your village, and ask Claude to turn your reply into a post using your HOOK / AGITATE / REFRAME / INVITATION formula.</li>
+    <li><b>Offers and launches.</b> Write the sales page for your audit, the welcome posts for your village, and the launch posts for each new center.</li>
+    <li><b>Decisions.</b> Ask Claude to turn a big decision into five yes/no questions, then answer them out loud with your gut.</li>
+    <li><b>Messaging.</b> Paste any draft and ask, "Which lines sound like every other mom coach?"</li>
+  </ul>
+</div>
+<h3 class="sec">Prompts You Can Copy &amp; Use 📋</h3>
+<p class="body">These are built for your exact design. Tap copy, paste into your Claude Project, and fill in the brackets.</p>
+<div class="promptcard"><div class="pchead"><span class="pccat">Daily Content</span><span class="pcname">Today's Energy Read</span></div><div class="pctext" id="p1">Here's today's energy: [Sun gate, Moon sign, my card pull, anything else I noticed]. Write my daily energy read for homeschool moms running on empty. Start with what she might be feeling, then why, then one simple thing to do today, then invite her to the Collective. Under 150 words, in my voice.</div><div class="pcfoot"><button class="pccopy" data-copy="p1">Copy prompt ✦</button></div></div>
+<div class="promptcard"><div class="pchead"><span class="pccat">Respond, Then Post</span><span class="pcname">Reply Into Content</span></div><div class="pctext" id="p2">A mom replied to my Threads post with this: [paste her reply]. Here's my rough reply: [paste or voice-note transcript]. First, tighten my reply so it's warm and helpful in under 80 words. Then turn it into a Threads post using my HOOK / AGITATE / REFRAME / INVITATION formula, without naming her.</div><div class="pcfoot"><button class="pccopy" data-copy="p2">Copy prompt ✦</button></div></div>
+<div class="promptcard"><div class="pchead"><span class="pccat">Offer Copy</span><span class="pcname">Audit Sales Page</span></div><div class="pctext" id="p3">Write the sales page for Running on Empty: The Self-Care by Design Audit, $111 founding price. It's a 60-minute Human Design reading plus self-care audit, and she gets her own personal blueprint to keep. She finds her 3 energy leaks, picks 1, and leaves with 3 steps and a Nourishment Plan. Open with her day at 4pm. Include who it's for, what she gets, why nothing else has worked, and one clear booking call to action. My voice, no jargon.</div><div class="pcfoot"><button class="pccopy" data-copy="p3">Copy prompt ✦</button></div></div>
+<div class="promptcard"><div class="pchead"><span class="pccat">Community</span><span class="pcname">Weekly Energy Forecast Script</span></div><div class="pctext" id="p4">Here are this week's transits: [list]. Write a 5-minute video script for my Weekly Energy Forecast in The Aligned Mama Collective. Cover the big energy for the week, what it means for her energy, what it might mean for her kids, and one practice for each hard day. Conversational, like I'm talking over coffee.</div><div class="pcfoot"><button class="pccopy" data-copy="p4">Copy prompt ✦</button></div></div>
+<div class="promptcard"><div class="pchead"><span class="pccat">Decisions</span><span class="pcname">Sacral Yes/No Check</span></div><div class="pctext" id="p5">I'm deciding about [decision]. Don't give me advice. Break this into 5 short yes-or-no questions I can answer out loud with my gut, starting with the simplest. Then wait for my answers and reflect back what my "uh-huhs" and "unh-unhs" are telling me.</div><div class="pcfoot"><button class="pccopy" data-copy="p5">Copy prompt ✦</button></div></div>
+<div class="promptcard"><div class="pchead"><span class="pccat">Visibility</span><span class="pcname">Invite Yolanda Pitch</span></div><div class="pctext" id="p6">Write a short, friendly message to [host name], who runs [community name] for moms. Offer a free 30-minute center masterclass for her members called [talk title, e.g. Why You Snap at 4pm]. Mention one specific thing I've noticed in her group. Keep it under 100 words, warm, no pressure, in my voice.</div><div class="pcfoot"><button class="pccopy" data-copy="p6">Copy prompt ✦</button></div></div>
+`;
+
+
+CONTENT.close=`
+<div class="eyebrow2">How to Use This Blueprint ✦</div>
+<h2 class="title">Where to <em>Go From Here</em> 🌙</h2>
+<p class="intro">You have the whole map now, Yolanda. Here's how to use it instead of filing it away next to the other courses.</p>
+<div class="banner"><p>"You were never failing. You were a Generator initiating into silence. Now you get to respond, and it all gets lighter."</p></div>
+<h3 class="sec">Start With Your Anchors</h3>
+<p class="body">Go back to the anchor statements in the Welcome tab. Read them out loud and notice which one hits hardest today. That's your one shift for this week. Ask your gut, take the "uh-huh," and let the rest wait.</p>
+<div class="practice">
+  <div class="tag">🧭 A Simple Way In</div>
+  <ul>
+    <li><b>Read it once, fully, then return one tab at a time.</b> The starred tabs (Your Design, Your Wealthy CEO, Working Rhythm, Practices) are your daily ones.</li>
+    <li><b>Tick December's boxes first.</b> Finish the village, pin F.L.O.W., point Pinterest at Skool, bank a week of posts, record your first center. Then January is launch month.</li>
+    <li><b>Run your decisions through your Sacral, not your head.</b> Yes or no questions, out loud, first answer wins.</li>
+    <li><b>Use the AI instruction</b> in the Use With AI tab, so you never face a blank page again.</li>
+    <li><b>Protect your rhythm</b> as you grow. She Plans top 3, two response windows, Saturday batch, one next thing every night. Satisfied is the goal.</li>
+  </ul>
+</div>
+<div class="bizbox">
+  <div class="tag">📚 A Note on Your Companion Documents</div>
+  <p>This blueprint is your foundation. Your Soulmate Client Mirror Sheet goes deep on the homeschool mom you serve, and your Claude AI Guide shows you how to set up your Claude Project. <b>Upload all three to one Claude Project, and you'll have a co-pilot who already knows you.</b></p>
+</div>
+<div class="cta">
+  <h3>Ready?</h3>
+  <p>You came in tired of posting into the void, four years in and ready to give up some days. You're leaving with a design that explains why, a village you've mostly already built, a January launch with a date on it, and a plan for your first $100 day. Your moms are already out there, running on empty, looking for someone who gets it. That's you. 💛</p>
+</div>
+<footer>
+  <div class="sig">I believe in you. To living your dreams.</div>
+  <div>Aurailia · The Aligned Mama · @the.alignedmama</div>
+</footer>
+`;
+</script>
+<script>
+/* ===== NAV + RENDER ===== */
+const TABS=[
+  {id:"start", n:"01", label:"Start Here"},
+  {id:"welcome", n:"02", label:"Welcome"},
+  {id:"design", n:"03", label:"Your Design"},
+  {id:"cross", n:"04", label:"Soul Purpose"},
+  {id:"soul", n:"05", label:"Soul Correction"},
+  {id:"ceo", n:"06", label:"Your Wealthy CEO"},
+  {id:"open", n:"07", label:"Your Wisdom Centers"},
+  {id:"defined", n:"08", label:"Your Power Centers"},
+  {id:"client", n:"09", label:"Soulmate Client"},
+  {id:"wealth", n:"10", label:"Wealth Codes"},
+  {id:"rhythm", n:"11", label:"Working Rhythm"},
+  {id:"practices", n:"12", label:"Practices & Rituals"},
+  {id:"message", n:"13", label:"Magnetic Messaging"},
+  {id:"offers", n:"14", label:"Your Audit Offer"},
+  {id:"programs", n:"15", label:"After the Audit"},
+  {id:"community", n:"16", label:"Your Community"},
+  {id:"funnel", n:"17", label:"Your Funnels"},
+  {id:"money", n:"18", label:"Path to $5K Months"},
+  {id:"niche", n:"19", label:"Your Niche"},
+  {id:"ai", n:"20", label:"Use With AI"},
+  {id:"close", n:"21", label:"How to Use This"}
+];
+
+const navlist=document.getElementById('navlist');
+const mtabs=document.getElementById('mtabs');
+const panels=document.getElementById('panels');
+const idbar=document.querySelector('.idbar');
+
+// build the special HOME panel first (not part of the nav tabs)
+const homePanel=document.createElement('section');
+homePanel.className='panel home';
+homePanel.id='panel-home';
+homePanel.innerHTML=CONTENT.home;
+panels.appendChild(homePanel);
+
+const GOTO=["design","ceo","rhythm","practices"];
+TABS.forEach((t,i)=>{
+  const b=document.createElement('button');
+  b.type='button';
+  b.innerHTML=`<span class="nx">${t.n}</span> ${t.label}`;
+  b.dataset.id=t.id; b.onclick=()=>activate(t.id);
+  if(GOTO.includes(t.id)){b.classList.add('go');b.innerHTML+=' <span class="gostar">✦</span>';}
+  navlist.appendChild(b);
+
+  const m=document.createElement('button');
+  m.type='button';
+  m.className='mtab'; m.textContent=t.label; m.dataset.id=t.id; m.onclick=()=>activate(t.id);
+  if(GOTO.includes(t.id)){m.classList.add('go');m.innerHTML=t.label+' <span class="gostar">✦</span>';}
+  mtabs.appendChild(m);
+
+  const p=document.createElement('section');
+  p.className='panel'; p.id='panel-'+t.id;
+  p.innerHTML=CONTENT[t.id]||('<h2 class="title">'+t.label+'</h2>');
+  panels.appendChild(p);
+});
+
+function activate(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+id));
+  navlist.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
+  mtabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
+  // hide the sticky identity bar on the home screen (it already states the type there)
+  if(idbar) idbar.style.display = (id==='home') ? 'none' : '';
+  // center the active mobile tab WITHIN its own strip (horizontal only) — never scroll the page
+  const am=mtabs.querySelector('button.active');
+  if(am){
+    const target=Math.max(0, am.offsetLeft-(mtabs.clientWidth/2)+(am.offsetWidth/2));
+    try{ mtabs.scrollLeft=target; }catch(e){}
+  }
+  // reset to the top of the new tab, touching only the element that actually scrolls
+  try{ pickScroller(); }catch(e){}
+  try{
+    if(usesContentScroller && contentEl){ contentEl.scrollTop=0; }
+    else { window.scrollTo(0,0); }
+  }catch(e){}
+}
+function goHome(){ activate('home'); }
+
+/* delegated click handling (robust against injected innerHTML + sandbox CSP that blocks inline onclick) */
+document.addEventListener('click',e=>{
+  if(e.target.closest('#brandHome,#mbrandHome')){ goHome(); return; }
+  if(e.target.closest('#homeStartBtn')){ activate('start'); return; }
+  if(e.target.closest('#copyBtn')){ copyPrompt(); return; }
+  const pc=e.target.closest('.pccopy');
+  if(pc){
+    const src=document.getElementById(pc.dataset.copy);
+    if(src){
+      const txt=src.innerText;
+      const done=()=>{const o=pc.textContent;pc.textContent='Copied ✓';pc.classList.add('copied');setTimeout(()=>{pc.textContent=o;pc.classList.remove('copied');},2000);};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));}
+      else fallbackCopy(txt,done);
+    }
+    return;
+  }
+});
+
+/* sub-tab switching — shared by desktop buttons and mobile dropdown */
+function showSub(sub){
+  // find the panel that contains this subpanel
+  const target=document.getElementById('sub-'+sub);
+  if(!target)return;
+  const panel=target.closest('.panel');
+  // toggle panels
+  panel.querySelectorAll('.subpanel').forEach(sp=>sp.classList.toggle('active',sp.id==='sub-'+sub));
+  // sync desktop buttons
+  panel.querySelectorAll('.subtab').forEach(x=>x.classList.toggle('active',x.dataset.sub===sub));
+  // sync mobile dropdown
+  panel.querySelectorAll('.subnav-select select').forEach(sel=>{
+    if([...sel.options].some(o=>o.value===sub)) sel.value=sub;
+  });
+}
+function selectSub(sub){ showSub(sub); }
+/* mobile sub-tab dropdowns (delegated, since panels are injected via innerHTML) */
+document.addEventListener('change',e=>{
+  const sel=e.target.closest('.subnav-dd');
+  if(!sel)return;
+  showSub(sel.value);
+});
+document.addEventListener('click',e=>{
+  const st=e.target.closest('.subtab');
+  if(!st)return;
+  showSub(st.dataset.sub);
+});
+
+/* copy prompt */
+function copyPrompt(){
+  const txt=document.getElementById('aiPrompt').innerText;
+  const btn=document.getElementById('copyBtn');
+  const done=()=>{btn.textContent='Copied ✓';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Copy Instruction ✦';btn.classList.remove('copied');},2000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));}
+  else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,done){
+  const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);
+}
+
+/* to top (throttled with rAF; tracks the scrolling element — window on mobile, .content on desktop) */
+const toTop=document.getElementById('toTop');
+const contentEl=document.querySelector('.content');
+/* work out ONCE which element actually scrolls, instead of reading scrollHeight on
+   every scroll frame (that forced a full layout pass per frame on long documents,
+   which looks like the page flickering or reloading) */
+let usesContentScroller=false;
+function pickScroller(){ usesContentScroller = !!(contentEl && contentEl.scrollHeight>contentEl.clientHeight+4); }
+pickScroller();
+window.addEventListener('resize',pickScroller,{passive:true});
+function curScroll(){ return usesContentScroller ? contentEl.scrollTop : window.scrollY; }
+let scrollTicking=false, toTopShown=false;
+function onScroll(){
+  if(scrollTicking)return;
+  scrollTicking=true;
+  requestAnimationFrame(()=>{
+    const want=curScroll()>500;
+    if(want!==toTopShown){ toTopShown=want; toTop.classList.toggle('show',want); }
+    scrollTicking=false;
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+if(contentEl) contentEl.addEventListener('scroll',onScroll,{passive:true});
+toTop.onclick=()=>{ window.scrollTo(0,0); if(contentEl) contentEl.scrollTop=0; };
+
+/* init */
+activate('home');
+pickScroller();
+</script>
+</body>
+</html>
